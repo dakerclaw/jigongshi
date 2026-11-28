@@ -5,13 +5,15 @@
  * 详见项目根目录 LICENSE 文件。
  * ------------------------------------------------------------------ */
 
-/* 整页固定，内容区在 tabBar 上方：页面本身不滚动，只有中间卡片区滚动 */
+/* 整页固定，内容区在 tabBar 上方：页面本身不滚动，只有中间卡片区滚动
+   bottom 只留 150rpx 的 tabBar 高度，滚到底时最后一行紧贴 tabBar 上沿
+   （安全区由 tabBar 自身的 padding-bottom 承担，此处不再重复加） */
 .about-page {
   position: fixed;
   left: 0;
   right: 0;
   top: 0;
-  bottom: calc(150rpx + env(safe-area-inset-bottom));
+  bottom: 150rpx;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -124,7 +126,7 @@
 }
 
 .about-foot {
-  padding: 24rpx 32rpx 32rpx;
+  padding: 24rpx 32rpx 4rpx;
   text-align: center;
   font-size: 26rpx;
   color: #667085;
