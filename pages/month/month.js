@@ -32,7 +32,6 @@ const pageConfig = {
       title: '', // 2026年11月
       weekdays: ['一', '二', '三', '四', '五', '六', '日'],
       weeks: [], // 每周 7 格；每日 { day, date, lunar, theme, fillPct, inMonth, isFuture }
-      hasPartial: false,
     },
     legend: [], // 图例：[{name, theme}]
 
@@ -157,25 +156,21 @@ const pageConfig = {
 
   /**
    * 构建月历：第一列为星期一
-   * 每格：{ day, date, lunar, theme, partial, fillPct, inMonth, isFuture }
+   * 每格：{ day, date, lunar, theme, fillPct, inMonth, isFuture }
    * theme: '' 未出勤不标色 / 'day' 白班 / 'mid' 中班 / 'night' 夜班
-   * partial: 当日折合工时不足 1 个（色块填不满整格）
    * fillPct: 色块高度百分比，按当日折合工时比例，满 1 个工时即 100
    */
   buildCalendar(ym, dayShift, currentYm, dayUnits) {
     const parts = String(ym).split('-');
     const year = Number(parts[0]);
     const month = Number(parts[1]); // 1-12
-    if (!year || !month) {
-      return { title: '', weekdays: this.data.calendar.weekdays, weeks: [], hasPartial: false };
-    }
+    if (!year || !month) return { title: '', weekdays: this.data.calendar.weekdays, weeks: [] };
 
     const daysInMonth = new Date(year, month, 0).getDate();
     // JS getDay(): 0=周日...6=周六；换算为周一起始的列号（0=周一 ... 6=周日）
     const firstCol = (new Date(year, month - 1, 1).getDay() + 6) % 7;
 
     const units = dayUnits || {};
-    let hasPartial = false;
     const cells = [];
     // 月首前置空格
     for (let i = 0; i < firstCol; i++) cells.push(null);
@@ -184,14 +179,11 @@ const pageConfig = {
       const date = year + '-' + time.pad2(month) + '-' + time.pad2(d);
       const shift = dayShift[date] || '';
       const dayUnit = Number(units[date]) || 0;
-      const partial = !!shift && dayUnit > 0 && dayUnit < 1;
-      if (partial) hasPartial = true;
       cells.push({
         day: d,
         date: date,
         lunar: lunar.lunarDayText(year, month, d),
         theme: shift ? shiftUtil.themeOf(shift) : '',
-        partial: partial,
         fillPct: shift ? Math.min(100, Math.max(0, Math.round(dayUnit * 100))) : 0,
         inMonth: true,
         isFuture: date > this.ymOfToday(),
@@ -207,7 +199,6 @@ const pageConfig = {
       title: time.ymText(ym),
       weekdays: this.data.calendar.weekdays,
       weeks: weeks,
-      hasPartial: hasPartial,
     };
   },
 
