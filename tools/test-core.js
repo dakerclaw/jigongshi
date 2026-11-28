@@ -75,7 +75,7 @@ const shiftUtil = require(path.join(ROOT, 'utils/shift.js'));
 const stats = require(path.join(ROOT, 'utils/stats.js'));
 
 const app = {
-  globalData: { version: '1.1.21', shiftType: '12h', shift: '白班' },
+  globalData: { version: '1.1.22', shiftType: '12h', shift: '白班' },
   saveDefaultShift(type, shift) {
     this.globalData.shiftType = type;
     this.globalData.shift = shift;
@@ -651,6 +651,28 @@ test('历史页：查询 24 个月外月份月历仍显示班次颜色', () => {
   page.onHide();
 });
 
+test('历史页：当日不足 1 个工时时月历色块标半格', () => {
+  resetStorage();
+  seedConfig();
+  setNow('2026-10-20T12:00:00');
+  addRecord({ date: '2026-10-03', hours: 4, minutes: 240, rawHours: 4, units: 0.5, shift: '白班' });
+  addRecord({ date: '2026-10-04', hours: 8, minutes: 480, rawHours: 8, units: 1, shift: '白班' });
+
+  const page = makePage('pages/history/history.js');
+  page.onLoad();
+  page.onShow();
+  page.load('2026-10');
+
+  const cells = page.data.calendar.weeks.flat().filter(Boolean);
+  const c3 = cells.find((c) => c.day === 3);
+  const c4 = cells.find((c) => c.day === 4);
+  assert(c3 && c4, '月历应包含 10 月 3 日与 4 日');
+  assert.strictEqual(c3.partial, true, '4 小时（0.5 个工时）应标半格');
+  assert.strictEqual(c4.partial, false, '8 小时（1 个工时）应标满格');
+  assert.strictEqual(page.data.calendar.hasPartial, true, '该月存在半格时应提示说明');
+  page.onHide();
+});
+
 test('历史页：不能查看未来月份', () => {
   resetStorage();
   seedConfig();
@@ -727,7 +749,7 @@ test('关于页：导出、清空、版本号', () => {
   const page = makePage('pages/about/about.js');
   page.onLoad();
   page.onShow();
-  assert.strictEqual(page.data.version, '1.1.21');
+  assert.strictEqual(page.data.version, '1.1.22');
   assert.strictEqual(page.data.storageLabel, '正式版');
   assert.strictEqual(page.data.recordCount, 1);
 

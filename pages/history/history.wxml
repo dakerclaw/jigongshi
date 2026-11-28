@@ -43,7 +43,7 @@
         <view class="cal-cell" wx:for="{{week}}" wx:key="index" wx:for-item="cell">
           <view
             wx:if="{{cell}}"
-            class="cal-cell__inner {{cell.theme ? 'cal-cell--' + cell.theme : ''}}"
+            class="cal-cell__inner {{cell.theme ? 'cal-cell--' + cell.theme : ''}} {{cell.partial ? 'cal-cell--half' : ''}}"
           >
             <view class="cal-cell__day">{{cell.day}}</view>
             <view class="cal-cell__lunar">{{cell.lunar}}</view>
@@ -58,6 +58,7 @@
         <text>{{item.name}}出勤</text>
       </view>
     </view>
+    <view class="cal-tip" wx:if="{{calendar.hasPartial}}">色块只填半格，表示当日不足 1 个工时</view>
     <view class="cal-empty" wx:if="{{!rows.length}}">该月暂无出勤记录</view>
   </view>
 

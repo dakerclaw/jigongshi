@@ -81,11 +81,17 @@ Page({
       if (!dayShift[r.date]) dayShift[r.date] = r.shift || '';
     });
 
+    // 出勤日 -> 当日折合工时（用于判断「不足 1 个工时」的半格显示）
+    const dayUnits = {};
+    rows.forEach((r) => {
+      dayUnits[r.date] = Number(r.units) || 0;
+    });
+
     this.setData({
       ym: month,
       ymText: time.ymText(month),
       currentYm: currentYm,
-      calendar: this.buildCalendar(month, dayShift, currentYm),
+      calendar: this.buildCalendar(month, dayShift, currentYm, dayUnits),
       legend: this.buildLegend(dayShift),
       rows: rows,
       hasCapped: list.some((r) => r && r.capped),
@@ -98,19 +104,24 @@ Page({
 
   /**
    * 构建月历：第一列为星期一
-   * 每格：{ day, lunar, theme, inMonth, isFuture }
+   * 每格：{ day, lunar, theme, partial, inMonth, isFuture }
    * theme: '' 未出勤不标色 / 'day' 白班 / 'mid' 中班 / 'night' 夜班
+   * partial: 当日折合工时不足 1 个（色块只填充半格）
    */
-  buildCalendar(ym, dayShift, currentYm) {
+  buildCalendar(ym, dayShift, currentYm, dayUnits) {
     const parts = String(ym).split('-');
     const year = Number(parts[0]);
     const month = Number(parts[1]); // 1-12
-    if (!year || !month) return { title: '', weekdays: this.data.calendar.weekdays, weeks: [] };
+    if (!year || !month) {
+      return { title: '', weekdays: this.data.calendar.weekdays, weeks: [], hasPartial: false };
+    }
 
     const daysInMonth = new Date(year, month, 0).getDate();
     // JS getDay(): 0=周日...6=周六；换算为周一起始的列号（0=周一 ... 6=周日）
     const firstCol = (new Date(year, month - 1, 1).getDay() + 6) % 7;
 
+    const units = dayUnits || {};
+    let hasPartial = false;
     const cells = [];
     // 月首前置空格
     for (let i = 0; i < firstCol; i++) cells.push(null);
@@ -118,10 +129,14 @@ Page({
     for (let d = 1; d <= daysInMonth; d++) {
       const date = year + '-' + time.pad2(month) + '-' + time.pad2(d);
       const shift = dayShift[date] || '';
+      const dayUnit = Number(units[date]) || 0;
+      const partial = !!shift && dayUnit > 0 && dayUnit < 1;
+      if (partial) hasPartial = true;
       cells.push({
         day: d,
         lunar: lunar.lunarDayText(year, month, d),
         theme: shift ? require('../../utils/shift.js').themeOf(shift) : '',
+        partial: partial,
         inMonth: true,
         isFuture: date > this.ymOfToday(),
       });
@@ -136,6 +151,7 @@ Page({
       title: time.ymText(ym),
       weekdays: this.data.calendar.weekdays,
       weeks: weeks,
+      hasPartial: hasPartial,
     };
   },
 
