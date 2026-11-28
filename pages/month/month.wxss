@@ -17,30 +17,8 @@
   background: linear-gradient(135deg, #0052d9, #2b7bff);
   color: #fff;
 }
-.sum-card__row {
-  text-align: center;
-  padding: 10rpx 0 22rpx;
-  border-bottom: 2rpx solid rgba(255, 255, 255, 0.25);
-}
-.sum-card__k {
-  font-size: 34rpx;
-  opacity: 0.9;
-}
-.sum-card__big {
-  margin-top: 8rpx;
-}
-.sum-card__num {
-  font-size: 84rpx;
-  font-weight: 700;
-  line-height: 1.2;
-}
-.sum-card__u {
-  font-size: 36rpx;
-  margin-left: 10rpx;
-}
 .sum-card__grid {
   display: flex;
-  padding-top: 18rpx;
 }
 .sum-card__item {
   flex: 1;

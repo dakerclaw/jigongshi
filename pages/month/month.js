@@ -44,7 +44,6 @@ Page({
     totalHours: 0,
     totalUnits: '0.00',
     workDays: 0,
-    avgHours: '0.0',
 
     // 当天明细 / 补记 / 单条编辑
     daySheet: { visible: false, date: '', title: '', records: [], totalHours: 0, totalUnits: '0.00' },
@@ -137,7 +136,6 @@ Page({
       totalHours: sum.totalHours,
       totalUnits: sum.totalUnits.toFixed(2),
       workDays: sum.workDays,
-      avgHours: sum.avgHours,
     });
   },
 
