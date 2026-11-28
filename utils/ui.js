@@ -14,12 +14,13 @@ function toast(message) {
   wx.showToast({ title: message, icon: 'none', duration: 2000 });
 }
 
-function confirmDialog({ title, content, confirmText, cancelText, onConfirm }) {
+function confirmDialog({ title, content, confirmText, cancelText, showCancel, onConfirm }) {
   wx.showModal({
     title: title,
     content: content,
     confirmText: confirmText || '确定',
     cancelText: cancelText || '取消',
+    showCancel: showCancel !== false,
     success: (res) => {
       if (res.confirm && onConfirm) onConfirm();
     },

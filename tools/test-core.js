@@ -75,7 +75,7 @@ const shiftUtil = require(path.join(ROOT, 'utils/shift.js'));
 const stats = require(path.join(ROOT, 'utils/stats.js'));
 
 const app = {
-  globalData: { version: '1.1.37', shiftType: '12h', shift: '白班' },
+  globalData: { version: '1.1.38', shiftType: '12h', shift: '白班' },
   saveDefaultShift(type, shift) {
     this.globalData.shiftType = type;
     this.globalData.shift = shift;
@@ -763,13 +763,18 @@ test('月度页：复制当月出勤生成制表符文本', () => {
   assert.strictEqual(page.data.rows[0].date, '2026-10-03', '逐日明细应升序');
 
   toasts.length = 0;
+  modals.length = 0;
   clipboard = '';
   page.onCopyMonth();
   assert(clipboard.indexOf('日期\t班次\t真实出勤\t计酬小时\t折合工时') >= 0, '应包含表头');
   assert(clipboard.indexOf('2026-10-03\t夜班\t8小时\t8\t1.00') >= 0, '应包含 10-03 明细');
   assert(clipboard.indexOf('合计\t2天') >= 0, '应包含合计行');
   assert(clipboard.indexOf('逐日相加') >= 0, '应包含口径说明');
-  assert(toasts.length >= 1, '复制后应提示');
+  // 复制成功后弹两行提示（逗号处换行），且只有一个按钮
+  assert.strictEqual(modals.length, 1, '复制成功后应弹出提示');
+  assert.strictEqual(modals[0].content.split('\n').length, 2, '提示应为两行');
+  assert(modals[0].content.indexOf('已复制当月出勤，') === 0, '第一行以「已复制当月出勤，」结尾');
+  assert.strictEqual(modals[0].showCancel, false, '只保留一个确认按钮');
 
   // 空月份：提示且不写剪贴板
   clipboard = '';
@@ -875,7 +880,7 @@ test('关于页：导出、清空、版本号', () => {
   const page = makePage('pages/about/about.js');
   page.onLoad();
   page.onShow();
-  assert.strictEqual(page.data.version, '1.1.37');
+  assert.strictEqual(page.data.version, '1.1.38');
   assert.strictEqual(page.data.storageLabel, '正式版');
   assert.strictEqual(page.data.recordCount, 1);
 
