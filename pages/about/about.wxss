@@ -113,6 +113,29 @@
   margin: 6rpx 0;
 }
 
+/* 折叠标题：隐私 / 数据管理 */
+.fold-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.fold-head__title {
+  flex: 1;
+  min-width: 0;
+}
+.fold-head__icon {
+  flex-shrink: 0;
+  width: 48rpx;
+  text-align: center;
+  font-size: 34rpx;
+  line-height: 1;
+  color: #667085;
+  transition: transform 0.2s ease;
+}
+.fold-head__icon.is-open {
+  transform: rotate(180deg);
+}
+
 /* 关于 */
 .about-line {
   font-size: 30rpx;

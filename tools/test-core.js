@@ -75,7 +75,7 @@ const shiftUtil = require(path.join(ROOT, 'utils/shift.js'));
 const stats = require(path.join(ROOT, 'utils/stats.js'));
 
 const app = {
-  globalData: { version: '1.1.30', shiftType: '12h', shift: '白班' },
+  globalData: { version: '1.1.31', shiftType: '12h', shift: '白班' },
   saveDefaultShift(type, shift) {
     this.globalData.shiftType = type;
     this.globalData.shift = shift;
@@ -808,6 +808,24 @@ test('月度页：点击月历某天弹出详情并可编辑 / 删除 / 补记',
   page.onHide();
 });
 
+test('关于页：隐私与数据管理默认收起，点击可展开', () => {
+  resetStorage();
+  seedConfig();
+  setNow('2026-10-20T12:00:00');
+  const page = makePage('pages/about/about.js');
+  page.onLoad();
+  page.onShow();
+  assert.strictEqual(page.data.privacyOpen, false, '隐私默认收起');
+  assert.strictEqual(page.data.dataOpen, false, '数据管理默认收起');
+  page.onTogglePrivacy();
+  page.onToggleData();
+  assert.strictEqual(page.data.privacyOpen, true);
+  assert.strictEqual(page.data.dataOpen, true);
+  page.onTogglePrivacy();
+  assert.strictEqual(page.data.privacyOpen, false);
+  page.onHide && page.onHide();
+});
+
 test('关于页：导出、清空、版本号', () => {
   resetStorage();
   seedConfig('8h', '夜班');
@@ -815,7 +833,7 @@ test('关于页：导出、清空、版本号', () => {
   const page = makePage('pages/about/about.js');
   page.onLoad();
   page.onShow();
-  assert.strictEqual(page.data.version, '1.1.30');
+  assert.strictEqual(page.data.version, '1.1.31');
   assert.strictEqual(page.data.storageLabel, '正式版');
   assert.strictEqual(page.data.recordCount, 1);
 

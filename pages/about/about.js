@@ -13,18 +13,22 @@ const app = getApp();
 
 Page({
   data: {
-    version: '1.1.30',
+    version: '1.1.31',
     storageLabel: '正式版',
     recordCount: 0,
     monthCount: 0,
     pendingText: '无',
     lastText: '暂无记录',
+
+    // 隐私 / 数据管理 折叠状态（默认收起，点击标题展开）
+    privacyOpen: false,
+    dataOpen: false,
   },
 
   onLoad() {
     const storageEnv = store.getStorageEnv();
     this.setData({
-      version: app.globalData.version || '1.1.30',
+      version: app.globalData.version || '1.1.31',
       storageLabel: storageEnv.label,
     });
   },
@@ -51,6 +55,16 @@ Page({
       pendingText: store.getPending() ? '有 1 条未完成打卡' : '无',
       lastText: last ? time.mdText(last) : '暂无记录',
     });
+  },
+
+  /* ---------------- 折叠面板 ---------------- */
+
+  onTogglePrivacy() {
+    this.setData({ privacyOpen: !this.data.privacyOpen });
+  },
+
+  onToggleData() {
+    this.setData({ dataOpen: !this.data.dataOpen });
   },
 
   /* ---------------- 备份 / 恢复 ---------------- */
