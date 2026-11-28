@@ -19,6 +19,7 @@ const storage = {};
 const toasts = [];
 const modals = [];
 let clipboard = '';
+let clipboardHides = 0;
 let failSet = false;
 let vibrations = 0;
 
@@ -58,7 +59,11 @@ global.wx = {
   stopPullDownRefresh() {},
   setClipboardData(o) {
     clipboard = o.data;
+    // 微信会在成功后自动弹「内容已复制」，测试里用 hideToast 计数验证它被压掉
     if (o.success) o.success();
+  },
+  hideToast() {
+    clipboardHides += 1;
   },
   getClipboardData(o) {
     o.success({ data: clipboard });
@@ -75,7 +80,7 @@ const shiftUtil = require(path.join(ROOT, 'utils/shift.js'));
 const stats = require(path.join(ROOT, 'utils/stats.js'));
 
 const app = {
-  globalData: { version: '1.1.42', shiftType: '12h', shift: '白班' },
+  globalData: { version: '1.1.43', shiftType: '12h', shift: '白班' },
   saveDefaultShift(type, shift) {
     this.globalData.shiftType = type;
     this.globalData.shift = shift;
@@ -764,6 +769,7 @@ test('月度页：复制当月出勤生成制表符文本', () => {
 
   toasts.length = 0;
   modals.length = 0;
+  clipboardHides = 0;
   clipboard = '';
   page.onCopyMonth();
   assert(clipboard.indexOf('日期\t班次\t真实出勤\t计酬小时\t折合工时') >= 0, '应包含表头');
@@ -774,6 +780,7 @@ test('月度页：复制当月出勤生成制表符文本', () => {
   assert.strictEqual(modals.length, 0, '不应弹出需要确认的对话框');
   assert.strictEqual(page.data.toastLines.visible, true, '应显示两行提示');
   assert.deepStrictEqual(page.data.toastLines.lines, ['已复制当月出勤', '可直接粘贴使用'], '提示应为指定的两行');
+  assert.strictEqual(clipboardHides, 1, '应主动压掉微信自带的「内容已复制」提示');
 
   // 空月份：提示且不写剪贴板
   clipboard = '';
@@ -879,7 +886,7 @@ test('关于页：导出、清空、版本号', () => {
   const page = makePage('pages/about/about.js');
   page.onLoad();
   page.onShow();
-  assert.strictEqual(page.data.version, '1.1.42');
+  assert.strictEqual(page.data.version, '1.1.43');
   assert.strictEqual(page.data.storageLabel, '正式版');
   assert.strictEqual(page.data.recordCount, 1);
 

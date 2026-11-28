@@ -11,7 +11,7 @@ const shiftUtil = require('../../utils/shift.js');
 const stats = require('../../utils/stats.js');
 const lunar = require('../../utils/lunar.js');
 const daySheet = require('../../utils/day-sheet.js');
-const { toast, toastLines, setTabBarHidden } = require('../../utils/ui.js');
+const { toast, toastLines, setClipboardSilently, setTabBarHidden } = require('../../utils/ui.js');
 
 const pageConfig = {
   data: {
@@ -149,8 +149,7 @@ const pageConfig = {
     }
 
     // 复制成功：自绘两行提示（系统 toast 会按宽度自动折行，换行位置不可控）
-    wx.setClipboardData({
-      data: lines.join('\n'),
+    setClipboardSilently(lines.join('\n'), {
       success: () => {
         toastLines(this, ['已复制当月出勤', '可直接粘贴使用'], 2000);
       },

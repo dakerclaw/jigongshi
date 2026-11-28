@@ -7,13 +7,13 @@
 
 const store = require('../../utils/store.js');
 const time = require('../../utils/time.js');
-const { toast, confirmDialog } = require('../../utils/ui.js');
+const { toast, setClipboardSilently, confirmDialog } = require('../../utils/ui.js');
 
 const app = getApp();
 
 Page({
   data: {
-    version: '1.1.42',
+    version: '1.1.43',
     storageLabel: '正式版',
     recordCount: 0,
     monthCount: 0,
@@ -28,7 +28,7 @@ Page({
   onLoad() {
     const storageEnv = store.getStorageEnv();
     this.setData({
-      version: app.globalData.version || '1.1.42',
+      version: app.globalData.version || '1.1.43',
       storageLabel: storageEnv.label,
     });
   },
@@ -71,11 +71,10 @@ Page({
 
   onExport() {
     const data = store.exportData();
-    wx.setClipboardData({
-      // 两空格缩进，保证复制到备忘录/编辑器后仍然易读
-      data: JSON.stringify(data, null, 2) + '\n',
+    // 两空格缩进，保证复制到备忘录/编辑器后仍然易读
+    setClipboardSilently(JSON.stringify(data, null, 2) + '\n', {
       success: () => {
-        // 微信会提示「内容已复制」；这里再给一条更明确的操作说明
+        // 压掉微信自带的「内容已复制」，只给本应用的操作说明
         wx.showToast({ title: '备份 JSON 已复制，请粘贴保存', icon: 'none', duration: 2600 });
       },
       fail: () => toast('复制失败，请重试'),

@@ -68,4 +68,28 @@ function haptic() {
   }
 }
 
-module.exports = { toast, toastLines, confirmDialog, setTabBarHidden, haptic };
+/**
+ * 写剪贴板并立即关掉微信自带的「内容已复制」提示
+ * 微信会在 setClipboardData 成功后自动弹一条系统提示且无法关闭，
+ * 这里成功回调里立刻 hideToast 把它压掉，由调用方自己给更明确的提示。
+ */
+function setClipboardSilently(data, options) {
+  const opts = options || {};
+  wx.setClipboardData({
+    data: data,
+    success: () => {
+      if (wx.hideToast) {
+        try {
+          wx.hideToast();
+        } catch (e) {
+          // 忽略：部分环境不支持 hideToast
+        }
+      }
+      if (opts.success) opts.success();
+    },
+    fail: opts.fail,
+    complete: opts.complete,
+  });
+}
+
+module.exports = { toast, toastLines, setClipboardSilently, confirmDialog, setTabBarHidden, haptic };
