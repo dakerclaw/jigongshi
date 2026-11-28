@@ -5,24 +5,37 @@
  * 详见项目根目录 LICENSE 文件。
  * ------------------------------------------------------------------ */
 
-.page {
-  min-height: 100vh;
-  /* 底部留出 150rpx 自定义 tabBar 高度 + 48rpx 间距，避免最后一行被导航遮挡 */
-  padding: 16rpx 0 calc(198rpx + env(safe-area-inset-bottom));
+/* 整页固定，内容区在 tabBar 上方：页面本身不滚动，只有中间卡片区滚动 */
+.about-page {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: calc(150rpx + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 16rpx 24rpx 0;
+  box-sizing: border-box;
+}
+.about-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
-/* 顶部介绍 */
+/* 顶部介绍（固定不滚动） */
 .about-hero {
+  flex: 0 0 auto;
   text-align: center;
-  padding: 36rpx 32rpx 32rpx;
+  padding: 24rpx 32rpx 20rpx;
 }
 .about-hero__icon {
-  font-size: 96rpx;
+  font-size: 80rpx;
   line-height: 1;
 }
 .about-hero__name {
-  margin-top: 12rpx;
-  font-size: 52rpx;
+  margin-top: 10rpx;
+  font-size: 48rpx;
   font-weight: 700;
   color: #1a1a1a;
 }
@@ -30,11 +43,6 @@
   margin-top: 6rpx;
   font-size: 30rpx;
   color: #667085;
-}
-.about-hero__desc {
-  margin-top: 10rpx;
-  font-size: 32rpx;
-  color: #4e5969;
 }
 
 /* 数据管理 */
@@ -116,7 +124,7 @@
 }
 
 .about-foot {
-  padding: 24rpx 32rpx;
+  padding: 24rpx 32rpx 32rpx;
   text-align: center;
   font-size: 26rpx;
   color: #667085;
