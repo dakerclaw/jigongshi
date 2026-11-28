@@ -78,6 +78,10 @@
 .cal-cell__inner--empty {
   background: transparent;
 }
+/* 未来日期：不响应点击（视觉保持一致） */
+.cal-cell__inner--future {
+  pointer-events: none;
+}
 /* 按当日折合工时比例填充的色块（高度由内联 style 控制） */
 .cal-cell__fill {
   position: absolute;
@@ -179,7 +183,7 @@
   color: #6b7688;
   padding: 20rpx 0 4rpx;
 }
-/* 半格说明：当日不足 1 个工时 */
+/* ---------------- 月历点击提示 ---------------- */
 .cal-tip {
   text-align: center;
   font-size: 24rpx;

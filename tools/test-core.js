@@ -75,7 +75,7 @@ const shiftUtil = require(path.join(ROOT, 'utils/shift.js'));
 const stats = require(path.join(ROOT, 'utils/stats.js'));
 
 const app = {
-  globalData: { version: '1.1.23', shiftType: '12h', shift: '白班' },
+  globalData: { version: '1.1.24', shiftType: '12h', shift: '白班' },
   saveDefaultShift(type, shift) {
     this.globalData.shiftType = type;
     this.globalData.shift = shift;
@@ -744,6 +744,76 @@ test('月度补记写入失败时不增加记录', () => {
   page.onHide();
 });
 
+test('历史页：点击月历某天弹出详情并可编辑 / 删除 / 补记', () => {
+  resetStorage();
+  seedConfig();
+  setNow('2026-10-20T12:00:00');
+  const r = addRecord({
+    date: '2026-10-20',
+    endDate: '2026-10-20',
+    shift: '白班',
+    mode: 'time',
+    startTime: '08:00',
+    endTime: '17:00',
+    minutes: 540,
+    rawHours: 9,
+    hours: 9,
+    cap: 12,
+    capped: false,
+    units: 1.13,
+  });
+
+  const page = makePage('pages/history/history.js');
+  page.onLoad();
+  page.onShow();
+  page.load('2026-10');
+
+  // 点击月历格子
+  const cell = page.data.calendar.weeks.flat().filter(Boolean).find((c) => c.day === 20);
+  assert(cell, '月历应包含 10 月 20 日');
+  assert.strictEqual(cell.date, '2026-10-20', '格子应携带完整日期');
+  page.onDayTap({ currentTarget: { dataset: { date: cell.date } } });
+  assert.strictEqual(page.data.daySheet.visible, true, '应弹出当天详情');
+  assert.strictEqual(page.data.daySheet.records.length, 1, '应列出当天记录');
+  assert.strictEqual(page.data.daySheet.totalHours, 9);
+
+  // 编辑单条：09:00 - 17:00 -> 8 小时
+  page.onEditRecord({ currentTarget: { dataset: { id: r.id } } });
+  assert.strictEqual(page.data.recordEdit.visible, true);
+  page.onRecordEditStart({ detail: { value: '09:00' } });
+  page.onRecordEditEnd({ detail: { value: '17:00' } });
+  assert.strictEqual(page.data.recordEdit.canSave, true);
+  page.onSaveRecordEdit();
+  assert.strictEqual(store.getRecordById(r.id).hours, 8, '历史页编辑应写入存储');
+  assert.strictEqual(page.data.daySheet.totalHours, 8, '编辑后弹层应刷新');
+  assert.strictEqual(page.data.workDays, 1, '页面汇总应刷新');
+
+  // 补记：弹确认框且不震动
+  modals.length = 0;
+  vibrations = 0;
+  page.onPickAddHour({ currentTarget: { dataset: { hour: 4 } } });
+  assert.strictEqual(modals.length, 1);
+  assert.strictEqual(modals[0].title, '补记提醒');
+  modals[0].success({ confirm: true });
+  assert.strictEqual(store.getRecordsByMonth('2026-10').length, 2);
+  assert.strictEqual(page.data.daySheet.records.length, 2);
+  assert.strictEqual(vibrations, 0);
+
+  // 删除单条
+  const ids = page.data.daySheet.records.map((x) => x.id);
+  modals.length = 0;
+  page.onDeleteOne({ currentTarget: { dataset: { id: ids[1] } } });
+  assert.strictEqual(modals.length, 1);
+  modals[0].success({ confirm: true });
+  assert.strictEqual(store.getRecordsByMonth('2026-10').length, 1);
+  assert.strictEqual(page.data.daySheet.records.length, 1);
+
+  // 关闭弹层
+  page.closeDaySheet();
+  assert.strictEqual(page.data.daySheet.visible, false);
+  page.onHide();
+});
+
 test('关于页：导出、清空、版本号', () => {
   resetStorage();
   seedConfig('8h', '夜班');
@@ -751,7 +821,7 @@ test('关于页：导出、清空、版本号', () => {
   const page = makePage('pages/about/about.js');
   page.onLoad();
   page.onShow();
-  assert.strictEqual(page.data.version, '1.1.23');
+  assert.strictEqual(page.data.version, '1.1.24');
   assert.strictEqual(page.data.storageLabel, '正式版');
   assert.strictEqual(page.data.recordCount, 1);
 

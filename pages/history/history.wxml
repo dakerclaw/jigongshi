@@ -43,7 +43,9 @@
         <view class="cal-cell" wx:for="{{week}}" wx:key="index" wx:for-item="cell">
           <view
             wx:if="{{cell}}"
-            class="cal-cell__inner {{cell.theme ? 'cal-cell--' + cell.theme : ''}}"
+            class="cal-cell__inner {{cell.theme ? 'cal-cell--' + cell.theme : ''}} {{cell.isFuture ? 'cal-cell__inner--future' : ''}}"
+            data-date="{{cell.date}}"
+            bindtap="onDayTap"
           >
             <view
               wx:if="{{cell.theme}}"
@@ -64,6 +66,7 @@
       </view>
     </view>
     <view class="cal-tip" wx:if="{{calendar.hasPartial}}">色块高度按当日折合工时比例填充，满 1 个工时铺满整格</view>
+    <view class="cal-tip">点任意一天，可查看当日出勤详情并编辑</view>
     <view class="cal-empty" wx:if="{{!rows.length}}">该月暂无出勤记录</view>
   </view>
 
@@ -77,3 +80,8 @@
 
   <view class="foot-space"></view>
 </view>
+
+<import src="../../templates/day-sheet.wxml" />
+
+<!-- ========== 当天明细 / 编辑 / 补记弹层（模板见 templates/day-sheet.wxml） ========== -->
+<template is="daySheet" data="{{...}}" />

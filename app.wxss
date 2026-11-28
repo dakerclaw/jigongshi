@@ -326,6 +326,95 @@ picker {
   margin: 2rpx 0 6rpx;
 }
 
+/* ---------------- 弹层内「当天出勤明细」（月度记录页 / 历史查询页共用） ---------------- */
+/* 明细弹层：内容更高（滚动由 .sheet__body 承担） */
+.sheet--tall {
+  max-height: 90vh;
+}
+.day-rec {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 12rpx 0;
+  border-bottom: 2rpx solid #f0f2f5;
+}
+.day-rec__l {
+  flex: 1;
+  min-width: 0;
+  padding-right: 16rpx;
+}
+.day-rec__time {
+  display: block;
+  font-size: 30rpx;
+  color: #667085;
+  margin-top: 2rpx;
+}
+.day-rec__cap {
+  display: block;
+  font-size: 26rpx;
+  color: #b25e09;
+  margin-top: 2rpx;
+}
+.day-rec__r {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+.day-rec__h {
+  font-size: 44rpx;
+  font-weight: 700;
+}
+.day-rec__u {
+  font-size: 30rpx;
+  color: #4e5969;
+  margin-left: 6rpx;
+}
+.day-rec__units {
+  font-size: 26rpx;
+  color: #667085;
+  white-space: nowrap;
+}
+.day-rec__ops {
+  display: flex;
+  align-items: center;
+  margin-top: 4rpx;
+}
+.day-rec__edit,
+.day-rec__del {
+  display: inline-block;
+  padding: 8rpx 16rpx;
+  font-size: 30rpx;
+  border-radius: 10rpx;
+}
+.day-rec__edit {
+  color: #0052d9;
+  background: #e7f0ff;
+  margin-right: 12rpx;
+}
+.day-rec__del {
+  color: #e34d59;
+  background: #fdeff0;
+}
+.day-sum {
+  margin-top: 12rpx;
+  padding: 8rpx var(--pad-block);
+  background: #e7f0ff;
+  border-radius: 14rpx;
+  font-size: 36rpx;
+  color: #1a1a1a;
+  text-align: center;
+}
+.day-sum .num {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #0052d9;
+}
+.empty--in-sheet {
+  padding: 12rpx 0;
+}
+
 .type-row {
   display: flex;
   justify-content: space-between;

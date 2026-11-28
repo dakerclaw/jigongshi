@@ -9,9 +9,11 @@ const store = require('../../utils/store.js');
 const time = require('../../utils/time.js');
 const stats = require('../../utils/stats.js');
 const lunar = require('../../utils/lunar.js');
+const shiftUtil = require('../../utils/shift.js');
+const daySheet = require('../../utils/day-sheet.js');
 const { toast, setTabBarHidden } = require('../../utils/ui.js');
 
-Page({
+const pageConfig = {
   data: {
     ym: '',
     ymText: '',
@@ -27,9 +29,12 @@ Page({
     calendar: {
       title: '', // 2026年11月
       weekdays: ['一', '二', '三', '四', '五', '六', '日'],
-      weeks: [], // 每周 7 格；每日 { day, lunar, theme, inMonth, isFuture }
+      weeks: [], // 每周 7 格；每日 { day, date, lunar, theme, inMonth, isFuture }
     },
     legend: [], // 图例：[{name, theme}]
+
+    // 当天出勤详情 / 编辑 / 补记弹层（与月度记录页共用 utils/day-sheet.js）
+    ...daySheet.defaultData(),
 
     rows: [],
   },
@@ -39,7 +44,7 @@ Page({
   },
 
   onShow() {
-    setTabBarHidden(this, false);
+    setTabBarHidden(this, !!this.data.daySheet.visible);
     if (typeof this.getTabBar === 'function' && this.getTabBar()) {
       this.getTabBar().setData({ selected: 2 });
     }
@@ -53,6 +58,14 @@ Page({
 
   onHide() {
     setTabBarHidden(this, false);
+    this.setData({ 'daySheet.visible': false, 'recordEdit.visible': false });
+  },
+
+  /** 点击月历某天：与月度记录页一致，弹出当天出勤详情（可编辑 / 删除 / 补记） */
+  onDayTap(e) {
+    const date = e.currentTarget.dataset.date;
+    if (!date) return;
+    this.openDaySheet(date);
   },
 
   load(ym) {
@@ -137,8 +150,9 @@ Page({
       const fillPct = shift ? Math.min(100, Math.max(0, Math.round(dayUnit * 100))) : 0;
       cells.push({
         day: d,
+        date: date,
         lunar: lunar.lunarDayText(year, month, d),
-        theme: shift ? require('../../utils/shift.js').themeOf(shift) : '',
+        theme: shift ? shiftUtil.themeOf(shift) : '',
         partial: partial,
         fillPct: fillPct,
         inMonth: true,
@@ -231,4 +245,6 @@ Page({
       imageUrl: '/assets/share-cover.jpg',
     };
   },
-});
+};
+
+Page(Object.assign(pageConfig, daySheet.methods));
