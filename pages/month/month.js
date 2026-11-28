@@ -25,6 +25,7 @@ const pageConfig = {
     totalUnits: '0.00',
     workDays: 0,
     hasCapped: false,
+    rows: [], // 当月逐日出勤（升序），用于复制
 
     // 月历
     calendar: {
@@ -88,6 +89,17 @@ const pageConfig = {
     const calendar = this.buildCalendar(month, dayShift, currentYm, dayUnits);
     calendar.hasAny = days.length > 0;
 
+    // 逐日出勤明细（升序），供「复制当月出勤」使用
+    const rows = days
+      .sort()
+      .map((d) => ({
+        date: d,
+        hours: dayMap[d].hours,
+        units: time.hoursToUnits(dayMap[d].hours).toFixed(2),
+        shiftText: dayMap[d].shifts.join('/'),
+        rawText: time.durationText(dayMap[d].minutes),
+      }));
+
     this.setData({
       ym: month,
       ymText: time.ymText(month),
@@ -97,10 +109,49 @@ const pageConfig = {
       calendar: calendar,
       legend: this.buildLegend(dayShift),
       hasCapped: list.some((r) => r && r.capped),
+      rows: rows,
       totalHours: sum.totalHours,
       totalMinutes: sum.totalMinutes,
       totalUnits: sum.totalUnits.toFixed(2),
       workDays: sum.workDays,
+    });
+  },
+
+  /* ---------------- 复制当月出勤 ---------------- */
+
+  onCopyMonth() {
+    if (!this.data.rows.length) {
+      toast('该月份还没有记录');
+      return;
+    }
+    const lines = [];
+    lines.push('记工时 · ' + this.data.ymText);
+    lines.push('日期\t班次\t真实出勤\t计酬小时\t折合工时');
+    this.data.rows.forEach((r) => {
+      lines.push(r.date + '\t' + r.shiftText + '\t' + r.rawText + '\t' + r.hours + '\t' + r.units);
+    });
+    lines.push('');
+    lines.push(
+      '合计\t' +
+        this.data.workDays +
+        '天\t' +
+        time.durationText(this.data.totalMinutes) +
+        '\t' +
+        this.data.totalHours +
+        '\t' +
+        this.data.totalUnits,
+    );
+    lines.push('（8 小时 = 1 工时，出勤时长不足 1 小时部分已舍去；折合工时按每日工时 ÷ 8 保留两位小数后逐日相加）');
+    if (this.data.hasCapped) {
+      lines.push('（打卡出勤超出班制上限的，已按上限计入计酬小时：12 小时班制上限 12 小时，8 小时班制上限 8 小时）');
+    }
+
+    wx.setClipboardData({
+      data: lines.join('\n'),
+      success: () => {
+        wx.showToast({ title: '已复制当月出勤，可直接粘贴', icon: 'none', duration: 2200 });
+      },
+      fail: () => toast('复制失败，请重试'),
     });
   },
 

@@ -75,7 +75,7 @@ const shiftUtil = require(path.join(ROOT, 'utils/shift.js'));
 const stats = require(path.join(ROOT, 'utils/stats.js'));
 
 const app = {
-  globalData: { version: '1.1.32', shiftType: '12h', shift: '白班' },
+  globalData: { version: '1.1.33', shiftType: '12h', shift: '白班' },
   saveDefaultShift(type, shift) {
     this.globalData.shiftType = type;
     this.globalData.shift = shift;
@@ -738,6 +738,51 @@ test('月度补记写入失败时不增加记录', () => {
   page.onHide();
 });
 
+test('月度页：复制当月出勤生成制表符文本', () => {
+  resetStorage();
+  seedConfig();
+  setNow('2026-10-20T12:00:00');
+  addRecord({
+    date: '2026-10-05',
+    endDate: '2026-10-05',
+    shift: '白班',
+    mode: 'time',
+    startTime: '08:00',
+    endTime: '17:00',
+    minutes: 540,
+    rawHours: 9,
+    hours: 9,
+    cap: 12,
+    capped: false,
+    units: 1.13,
+  });
+  addRecord({ date: '2026-10-03', hours: 8, minutes: 480, rawHours: 8, units: 1, shift: '夜班' });
+
+  const page = makePage('pages/month/month.js');
+  page.onLoad();
+  page.onShow();
+  page.load('2026-10');
+  assert.strictEqual(page.data.rows.length, 2, '应按日聚合出 2 天');
+  assert.strictEqual(page.data.rows[0].date, '2026-10-03', '逐日明细应升序');
+
+  toasts.length = 0;
+  clipboard = '';
+  page.onCopyMonth();
+  assert(clipboard.indexOf('日期\t班次\t真实出勤\t计酬小时\t折合工时') >= 0, '应包含表头');
+  assert(clipboard.indexOf('2026-10-03\t夜班\t8小时\t8\t1.00') >= 0, '应包含 10-03 明细');
+  assert(clipboard.indexOf('合计\t2天') >= 0, '应包含合计行');
+  assert(clipboard.indexOf('逐日相加') >= 0, '应包含口径说明');
+  assert(toasts.length >= 1, '复制后应提示');
+
+  // 空月份：提示且不写剪贴板
+  clipboard = '';
+  page.load('2026-09');
+  page.onCopyMonth();
+  assert.strictEqual(clipboard, '');
+  assert(toasts[toasts.length - 1].indexOf('还没有记录') >= 0);
+  page.onHide();
+});
+
 test('月度页：点击月历某天弹出详情并可编辑 / 删除 / 补记', () => {
   resetStorage();
   seedConfig();
@@ -833,7 +878,7 @@ test('关于页：导出、清空、版本号', () => {
   const page = makePage('pages/about/about.js');
   page.onLoad();
   page.onShow();
-  assert.strictEqual(page.data.version, '1.1.32');
+  assert.strictEqual(page.data.version, '1.1.33');
   assert.strictEqual(page.data.storageLabel, '正式版');
   assert.strictEqual(page.data.recordCount, 1);
 

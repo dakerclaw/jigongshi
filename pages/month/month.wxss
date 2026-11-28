@@ -191,6 +191,11 @@
   margin-top: 8rpx;
 }
 
+/* 复制当月出勤按钮：与卡片对齐（左右 24rpx 间距） */
+.copy-btn {
+  margin: 16rpx 24rpx;
+}
+
 .foot-space {
   height: 12rpx;
 }
