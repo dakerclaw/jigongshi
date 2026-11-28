@@ -14,7 +14,7 @@ const LIST = [
   },
   {
     path: '/pages/month/month',
-    text: '月度记录',
+    text: '出勤记录',
     icon: '/assets/tab-month.png',
     iconActive: '/assets/tab-month-active.png',
   },
