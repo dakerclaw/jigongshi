@@ -151,7 +151,7 @@ const pageConfig = {
       success: () => {
         confirmDialog({
           title: '已复制',
-          content: '已复制当月出勤，\n可直接粘贴到备忘录、Excel 或微信',
+          content: '已复制当月出勤，\n可直接粘贴使用',
           showCancel: false,
           confirmText: '知道了',
         });
