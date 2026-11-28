@@ -104,9 +104,10 @@ Page({
 
   /**
    * 构建月历：第一列为星期一
-   * 每格：{ day, lunar, theme, partial, inMonth, isFuture }
+   * 每格：{ day, lunar, theme, partial, fillPct, inMonth, isFuture }
    * theme: '' 未出勤不标色 / 'day' 白班 / 'mid' 中班 / 'night' 夜班
-   * partial: 当日折合工时不足 1 个（色块只填充半格）
+   * partial: 当日折合工时不足 1 个（色块填不满整格）
+   * fillPct: 色块高度百分比，按当日折合工时比例，满 1 个工时即 100
    */
   buildCalendar(ym, dayShift, currentYm, dayUnits) {
     const parts = String(ym).split('-');
@@ -132,11 +133,14 @@ Page({
       const dayUnit = Number(units[date]) || 0;
       const partial = !!shift && dayUnit > 0 && dayUnit < 1;
       if (partial) hasPartial = true;
+      // 色块高度按当日折合工时比例填充，满 1 个工时即铺满
+      const fillPct = shift ? Math.min(100, Math.max(0, Math.round(dayUnit * 100))) : 0;
       cells.push({
         day: d,
         lunar: lunar.lunarDayText(year, month, d),
         theme: shift ? require('../../utils/shift.js').themeOf(shift) : '',
         partial: partial,
+        fillPct: fillPct,
         inMonth: true,
         isFuture: date > this.ymOfToday(),
       });
