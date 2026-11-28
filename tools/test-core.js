@@ -75,7 +75,7 @@ const shiftUtil = require(path.join(ROOT, 'utils/shift.js'));
 const stats = require(path.join(ROOT, 'utils/stats.js'));
 
 const app = {
-  globalData: { version: '1.1.24', shiftType: '12h', shift: '白班' },
+  globalData: { version: '1.1.25', shiftType: '12h', shift: '白班' },
   saveDefaultShift(type, shift) {
     this.globalData.shiftType = type;
     this.globalData.shift = shift;
@@ -579,7 +579,6 @@ test('月度页：跨天/未来日期与单条编辑、补记', () => {
   page.onLoad();
   page.onShow();
   assert.strictEqual(page.data.ym, '2026-10');
-  assert.strictEqual(page.data.rows.length, 20);
   assert.strictEqual(page.data.canNext, false);
   assert.strictEqual(page.data.totalHours, 9);
 
@@ -613,20 +612,20 @@ test('月度页：跨天/未来日期与单条编辑、补记', () => {
   page.onHide();
 });
 
-/* ---------------- 历史页：24 个月外班次 / 复制列名 ---------------- */
+/* ---------------- 月度页：月历着色 / 比例填充 / 点击某天 ---------------- */
 
-test('历史页：查询 24 个月外月份月历仍显示班次颜色', () => {
+test('月度页：查询 24 个月外月份月历仍显示班次颜色', () => {
   resetStorage();
   seedConfig();
   setNow('2026-10-20T12:00:00');
   addRecord({ date: '2024-01-05', hours: 8, shift: '白班' });
   addRecord({ date: '2026-10-20', hours: 8, shift: '夜班' });
 
-  const page = makePage('pages/history/history.js');
+  const page = makePage('pages/month/month.js');
   page.onLoad();
   page.onShow();
   page.load('2024-01');
-  assert.strictEqual(page.data.rows.length, 1);
+  assert.strictEqual(page.data.calendar.hasAny, true, '该月应标记有出勤');
 
   // 月历：2024-01-05 白班着色
   const cells = page.data.calendar.weeks.flat().filter(Boolean);
@@ -643,22 +642,17 @@ test('历史页：查询 24 个月外月份月历仍显示班次颜色', () => {
   const c20 = cells2.find((c) => c.day === 20);
   assert.strictEqual(c20.theme, 'night', '夜班出勤应标 night 色');
 
-  clipboard = '';
-  page.onCopyMonth();
-  assert(clipboard.indexOf('真实出勤') >= 0);
-  assert(clipboard.indexOf('计酬小时') >= 0);
-  assert(clipboard.indexOf('出勤小时') < 0);
   page.onHide();
 });
 
-test('历史页：月历色块按当日折合工时比例填充', () => {
+test('月度页：月历色块按当日折合工时比例填充', () => {
   resetStorage();
   seedConfig();
   setNow('2026-10-20T12:00:00');
   addRecord({ date: '2026-10-03', hours: 4, minutes: 240, rawHours: 4, units: 0.5, shift: '白班' });
   addRecord({ date: '2026-10-04', hours: 8, minutes: 480, rawHours: 8, units: 1, shift: '白班' });
 
-  const page = makePage('pages/history/history.js');
+  const page = makePage('pages/month/month.js');
   page.onLoad();
   page.onShow();
   page.load('2026-10');
@@ -675,11 +669,11 @@ test('历史页：月历色块按当日折合工时比例填充', () => {
   page.onHide();
 });
 
-test('历史页：不能查看未来月份', () => {
+test('月度页：不能查看未来月份', () => {
   resetStorage();
   seedConfig();
   setNow('2026-10-20T12:00:00');
-  const page = makePage('pages/history/history.js');
+  const page = makePage('pages/month/month.js');
   page.onLoad();
   page.onShow();
   const before = page.data.ym;
@@ -744,7 +738,7 @@ test('月度补记写入失败时不增加记录', () => {
   page.onHide();
 });
 
-test('历史页：点击月历某天弹出详情并可编辑 / 删除 / 补记', () => {
+test('月度页：点击月历某天弹出详情并可编辑 / 删除 / 补记', () => {
   resetStorage();
   seedConfig();
   setNow('2026-10-20T12:00:00');
@@ -763,7 +757,7 @@ test('历史页：点击月历某天弹出详情并可编辑 / 删除 / 补记',
     units: 1.13,
   });
 
-  const page = makePage('pages/history/history.js');
+  const page = makePage('pages/month/month.js');
   page.onLoad();
   page.onShow();
   page.load('2026-10');
@@ -821,7 +815,7 @@ test('关于页：导出、清空、版本号', () => {
   const page = makePage('pages/about/about.js');
   page.onLoad();
   page.onShow();
-  assert.strictEqual(page.data.version, '1.1.24');
+  assert.strictEqual(page.data.version, '1.1.25');
   assert.strictEqual(page.data.storageLabel, '正式版');
   assert.strictEqual(page.data.recordCount, 1);
 

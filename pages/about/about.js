@@ -13,7 +13,7 @@ const app = getApp();
 
 Page({
   data: {
-    version: '1.1.24',
+    version: '1.1.25',
     storageLabel: '正式版',
     recordCount: 0,
     monthCount: 0,
@@ -24,12 +24,15 @@ Page({
   onLoad() {
     const storageEnv = store.getStorageEnv();
     this.setData({
-      version: app.globalData.version || '1.1.24',
+      version: app.globalData.version || '1.1.25',
       storageLabel: storageEnv.label,
     });
   },
 
   onShow() {
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({ selected: 2 });
+    }
     this.refresh();
   },
 
@@ -110,5 +113,13 @@ Page({
         toast('已清空全部工时记录');
       },
     });
+  },
+
+  onShareAppMessage() {
+    return {
+      title: '记工时 · 关于与数据管理',
+      path: '/pages/about/about',
+      imageUrl: '/assets/share-cover.jpg',
+    };
   },
 });

@@ -13,6 +13,26 @@
     <view class="about-hero__desc">记录上下班与工时，自动折算工时个数</view>
   </view>
 
+  <!-- 关于 -->
+  <view class="card">
+    <view class="section-title">关于</view>
+    <view class="about-line">出勤轻松记 · 微信小程序</view>
+    <view class="about-line">版权所有 © 2026 dakerclaw，保留所有权利。</view>
+    <view class="about-line">本软件为专有软件，未经授权不得复制、修改、分发或用于商业用途。</view>
+    <view class="about-line about-line--muted">工时规则：8 小时 = 1 个工时；出勤不足 1 小时部分舍去；超过班制上限按上限计入。</view>
+  </view>
+
+  <!-- 隐私 -->
+  <view class="card">
+    <view class="section-title">隐私</view>
+    <view class="privacy-item">· 所有记录只保存在你的微信本地存储中，不上传服务器。</view>
+    <view class="privacy-item">· 不收集姓名、手机号、位置、通讯录等个人信息。</view>
+    <view class="privacy-item">· 不接入广告、统计或第三方 SDK，不发起网络请求。</view>
+    <view class="privacy-item">· 导出/导入由你主动触发，数据通过微信剪贴板在本机流转。</view>
+    <view class="privacy-item">· 开发版/体验版使用独立本地数据，不会覆盖正式版；删除小程序或清理微信存储会删除本机数据，请先导出备份。</view>
+  </view>
+
+  <!-- 数据管理 -->
   <view class="card">
     <view class="section-title">数据管理</view>
     <view class="about-stats">
@@ -39,23 +59,6 @@
     <view class="big-btn big-btn--gray about-btn" bindtap="onImport">从剪贴板导入备份</view>
     <view class="about-warn">导入会覆盖本机现有数据，请确认剪贴板中是本应用的备份。</view>
     <view class="big-btn about-btn about-btn--danger" bindtap="onClearRecords">清空全部工时记录</view>
-  </view>
-
-  <view class="card">
-    <view class="section-title">隐私说明</view>
-    <view class="privacy-item">· 所有记录只保存在你的微信本地存储中，不上传服务器。</view>
-    <view class="privacy-item">· 不收集姓名、手机号、位置、通讯录等个人信息。</view>
-    <view class="privacy-item">· 不接入广告、统计或第三方 SDK，不发起网络请求。</view>
-    <view class="privacy-item">· 导出/导入由你主动触发，数据通过微信剪贴板在本机流转。</view>
-    <view class="privacy-item">· 开发版/体验版使用独立本地数据，不会覆盖正式版；删除小程序或清理微信存储会删除本机数据，请先导出备份。</view>
-  </view>
-
-  <view class="card">
-    <view class="section-title">关于</view>
-    <view class="about-line">出勤轻松记 · 微信小程序</view>
-    <view class="about-line">版权所有 © 2026 dakerclaw，保留所有权利。</view>
-    <view class="about-line">本软件为专有软件，未经授权不得复制、修改、分发或用于商业用途。</view>
-    <view class="about-line about-line--muted">工时规则：8 小时 = 1 个工时；出勤不足 1 小时部分舍去；超过班制上限按上限计入。</view>
   </view>
 
   <view class="about-foot">感谢使用 · 数据留在你自己的手机里</view>

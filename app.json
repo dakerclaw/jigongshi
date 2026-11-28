@@ -2,7 +2,6 @@
   "pages": [
     "pages/record/record",
     "pages/month/month",
-    "pages/history/history",
     "pages/about/about"
   ],
   "window": {
@@ -28,8 +27,8 @@
         "text": "月度记录"
       },
       {
-        "pagePath": "pages/history/history",
-        "text": "历史查询"
+        "pagePath": "pages/about/about",
+        "text": "关于"
       }
     ]
   },

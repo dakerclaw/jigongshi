@@ -666,11 +666,7 @@ Page({
     setTabBarHidden(this, false);
   },
 
-  /* ---------------- 关于 / 分享 ---------------- */
-
-  onOpenAbout() {
-    wx.navigateTo({ url: '/pages/about/about' });
-  },
+  /* ---------------- 分享 ---------------- */
 
   onShareAppMessage() {
     return {

@@ -12,7 +12,7 @@
 
 /* ---------------- 月份切换（三页统一样式见 app.wxss .top-bar） ---------------- */
 
-/* ---------------- 汇总卡（与历史查询页保持一致） ---------------- */
+/* ---------------- 汇总卡 ---------------- */
 .sum-card {
   background: linear-gradient(135deg, #0052d9, #2b7bff);
   color: #fff;
@@ -43,159 +43,152 @@
   opacity: 0.9;
 }
 
-/* ---------------- 三列表格 ---------------- */
-.table {
-  border: 2rpx solid #e3e6eb;
-  border-radius: 16rpx;
-  overflow: hidden;
-}
-.table__head {
+/* ---------------- 出勤月历 ---------------- */
+.cal-week {
   display: flex;
-  background: #f2f4f7;
-  padding: 6rpx 0;
+  margin-bottom: 8rpx;
 }
-.table__th {
-  font-size: 36rpx;
+.cal-week__cell {
+  flex: 1;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #667085;
+  padding: 8rpx 0;
+}
+.cal-row {
+  display: flex;
+}
+.cal-cell {
+  flex: 1;
+  aspect-ratio: 1;
+  padding: 2rpx;
+}
+.cal-cell__inner {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12rpx;
+  overflow: hidden;
+  background: #fff;
+}
+.cal-cell__inner--empty {
+  background: transparent;
+}
+/* 未来日期：不响应点击（视觉保持一致） */
+.cal-cell__inner--future {
+  pointer-events: none;
+}
+/* 按当日折合工时比例填充的色块（高度由内联 style 控制） */
+.cal-cell__fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+.cal-cell__day {
+  position: relative;
+  z-index: 1;
+  font-size: 30rpx;
   font-weight: 700;
   color: #1a1a1a;
-  text-align: center;
-  padding: 6rpx var(--pad-block);
+  line-height: 1.2;
 }
-.table__sort {
-  font-size: 28rpx;
-  color: #667085;
-  margin-left: 6rpx;
-}
-.table__c1 {
-  width: 30%;
-  text-align: center;
-}
-.table__c2 {
-  width: 34%;
-  text-align: center;
-}
-.table__c3 {
-  width: 36%;
-  text-align: center;
+.cal-cell__lunar {
+  position: relative;
+  z-index: 1;
+  font-size: 20rpx;
+  color: #6b7688;
+  line-height: 1.3;
 }
 
-.table__row {
+/* 出勤着色：白班 / 中班 / 夜班 */
+.cal-cell--day {
+  border: 2rpx solid #f5a623;
+}
+.cal-cell--day .cal-cell__fill {
+  background: #fff3dd;
+}
+.cal-cell--day .cal-cell__day {
+  color: #a35b00;
+}
+.cal-cell--day .cal-cell__lunar {
+  color: #c98a3d;
+}
+.cal-cell--mid {
+  border: 2rpx solid #00a870;
+}
+.cal-cell--mid .cal-cell__fill {
+  background: #e0f6ee;
+}
+.cal-cell--mid .cal-cell__day {
+  color: #00684a;
+}
+.cal-cell--mid .cal-cell__lunar {
+  color: #3f9a7c;
+}
+.cal-cell--night {
+  border: 2rpx solid #5b4bd6;
+}
+.cal-cell--night .cal-cell__fill {
+  background: #e9e6fb;
+}
+.cal-cell--night .cal-cell__day {
+  color: #3a2f96;
+}
+.cal-cell--night .cal-cell__lunar {
+  color: #7a6fd0;
+}
+
+/* 图例 */
+.cal-legend {
   display: flex;
-  align-items: center;
-  min-height: 112rpx;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 16rpx;
+  padding-top: 14rpx;
   border-top: 2rpx solid #f0f2f5;
 }
-.table__row--odd {
-  background: #fafbfc;
-}
-.table__row:first-of-type {
-  border-top: none;
-}
-.table__td {
-  padding: 6rpx var(--pad-block);
-  text-align: center;
-}
-.table__md {
-  font-size: 38rpx;
-  font-weight: 700;
-  color: #1a1a1a;
-  text-align: center;
-}
-.table__week {
-  font-size: 28rpx;
-  color: #667085;
-  text-align: center;
-  margin-top: 2rpx;
-}
-.table__hours {
-  color: #1a1a1a;
-}
-.table__hours .num {
-  font-size: 52rpx;
-  font-weight: 700;
-}
-.table__h {
-  font-size: 28rpx;
-  color: #4e5969;
-  margin-left: 6rpx;
-}
-.table__units {
-  font-size: 28rpx;
-  color: #667085;
-  margin-top: 2rpx;
-}
-
-/* 无出勤日期的班次占位 */
-.table__none {
-  color: #7a8494;
-}
-
-/* 行点击反馈 */
-.table__row--hover {
-  background: #e7f0ff;
-}
-.table__tip {
-  margin-top: 16rpx;
-  text-align: center;
-  font-size: 30rpx;
-  color: #667085;
-}
-
-/* 编辑单条 / 补记卡片 */
-.rec-edit {
-  margin-top: 20rpx;
-  padding: 10rpx var(--pad-block);
-  background: #f7f9fc;
-  border: 2rpx solid #e3e6eb;
-  border-radius: 16rpx;
-}
-.rec-edit__title {
-  margin-bottom: 12rpx;
-  font-size: 36rpx;
-  font-weight: 700;
-  color: #1a1a1a;
-}
-.rec-edit > .big-btn {
-  margin-top: 16rpx;
-}
-.rec-edit__ops {
-  display: flex;
-  margin-top: 12rpx;
-}
-.rec-edit__ops .big-btn {
-  flex: 1;
-  height: 96rpx;
-  line-height: 96rpx;
-  font-size: 34rpx;
-}
-.rec-edit__ops .big-btn + .big-btn {
-  margin-left: 20rpx;
-}
-.time-row {
+.cal-legend__item {
   display: flex;
   align-items: center;
-  margin: 8rpx 0 12rpx;
-}
-.time-row picker {
-  flex: 1;
-}
-.time-box {
-  height: 96rpx;
-  line-height: 96rpx;
-  padding: 0 var(--pad-block);
-  text-align: center;
-  font-size: 42rpx;
-  font-weight: 700;
-  color: #0052d9;
-  background: #fff;
-  border: 3rpx solid #b9cdf5;
-  border-radius: 14rpx;
-}
-.time-sep {
-  flex-shrink: 0;
-  margin: 0 16rpx;
-  font-size: 32rpx;
+  font-size: 26rpx;
   color: #4e5969;
+  margin: 4rpx 18rpx;
+}
+.cal-legend__dot {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 8rpx;
+  margin-right: 8rpx;
+}
+.cal-legend__dot--day {
+  background: #fff3dd;
+  border: 2rpx solid #f5a623;
+}
+.cal-legend__dot--mid {
+  background: #e0f6ee;
+  border: 2rpx solid #00a870;
+}
+.cal-legend__dot--night {
+  background: #e9e6fb;
+  border: 2rpx solid #5b4bd6;
+}
+.cal-empty {
+  text-align: center;
+  font-size: 28rpx;
+  color: #6b7688;
+  padding: 20rpx 0 4rpx;
+}
+/* ---------------- 月历点击提示 ---------------- */
+.cal-tip {
+  text-align: center;
+  font-size: 24rpx;
+  color: #6b7688;
+  margin-top: 8rpx;
 }
 
 .foot-space {

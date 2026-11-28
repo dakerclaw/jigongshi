@@ -6,9 +6,9 @@
   ------------------------------------------------------------------ -->
 
 <view class="page">
-  <!-- 月份切换 -->
+  <!-- 月份切换（三页统一样式见 app.wxss .top-bar） -->
   <view class="card top-bar">
-    <view class="top-bar__btn" bindtap="onPrevMonth">‹ 上月</view>
+    <view class="top-bar__btn {{canPrev ? '' : 'is-disabled'}}" bindtap="onPrevMonth">‹ 上月</view>
     <picker mode="date" fields="month" value="{{ym}}" end="{{currentYm}}" bindchange="onMonthChange">
       <view class="top-bar__pill">{{ymText}} ▾</view>
     </picker>
@@ -34,61 +34,44 @@
     <view class="sum-note">总工时按每日工时 ÷ 8 保留两位小数后逐日相加</view>
   </view>
 
-  <!-- 三列表格 -->
+  <!-- 每日出勤月历 -->
   <view class="card">
-    <view class="section-title">{{ymText}} 出勤明细</view>
-
-    <view class="table">
-      <view class="table__head">
-        <view class="table__th table__c1">日期<text class="table__sort">↓</text></view>
-        <view class="table__th table__c2">班次</view>
-        <view class="table__th table__c3">工时数</view>
-      </view>
-
-      <view wx:if="{{rows.length === 0}}" class="empty">
-        <view class="empty__icon">📭</view>
-        <view>该月还没有出勤记录，</view>
-        <view>未到的日期不会显示</view>
-      </view>
-
-      <view
-        class="table__row {{index % 2 === 1 ? 'table__row--odd' : ''}}"
-        wx:for="{{rows}}"
-        wx:key="date"
-        data-date="{{item.date}}"
-        bindtap="onRowTap"
-        hover-class="table__row--hover"
-      >
-        <view class="table__td table__c1">
-          <view class="table__md">{{item.md}}</view>
-          <view class="table__week">{{item.week}}</view>
-        </view>
-        <view class="table__td table__c2">
-          <text wx:if="{{!item.shiftList.length}}" class="table__none">无</text>
+    <view class="cal-week">
+      <view class="cal-week__cell" wx:for="{{calendar.weekdays}}" wx:key="*this">{{item}}</view>
+    </view>
+    <view class="cal-body">
+      <view class="cal-row" wx:for="{{calendar.weeks}}" wx:key="index" wx:for-item="week">
+        <view class="cal-cell" wx:for="{{week}}" wx:key="index" wx:for-item="cell">
           <view
-            class="badge badge--sm badge--{{s.theme}}"
-            wx:for="{{item.shiftList}}"
-            wx:for-item="s"
-            wx:key="name"
+            wx:if="{{cell}}"
+            class="cal-cell__inner {{cell.theme ? 'cal-cell--' + cell.theme : ''}} {{cell.isFuture ? 'cal-cell__inner--future' : ''}}"
+            data-date="{{cell.date}}"
+            bindtap="onDayTap"
           >
-            {{s.name}}
+            <view
+              wx:if="{{cell.theme}}"
+              class="cal-cell__fill"
+              style="height: {{cell.fillPct}}%"
+            ></view>
+            <view class="cal-cell__day">{{cell.day}}</view>
+            <view class="cal-cell__lunar">{{cell.lunar}}</view>
           </view>
-        </view>
-        <view class="table__td table__c3">
-          <view class="table__hours">
-            <text class="num">{{item.hours}}</text>
-            <text class="table__h">小时</text>
-          </view>
-          <view class="table__units">≈ {{item.units}} 工时</view>
+          <view wx:else class="cal-cell__inner cal-cell__inner--empty"></view>
         </view>
       </view>
     </view>
-
-    <view class="table__tip">
-      <view>点上面任意一天，</view>
-      <view>可查看明细、编辑单条记录或补记工时</view>
+    <view class="cal-legend" wx:if="{{legend.length}}">
+      <view class="cal-legend__item" wx:for="{{legend}}" wx:key="name">
+        <view class="cal-legend__dot cal-legend__dot--{{item.theme}}"></view>
+        <text>{{item.name}}出勤</text>
+      </view>
     </view>
+    <view class="cal-tip" wx:if="{{calendar.hasPartial}}">色块高度按当日折合工时比例填充，满 1 个工时铺满整格</view>
+    <view class="cal-tip">点任意一天，可查看当日出勤详情并编辑</view>
+    <view class="cal-empty" wx:if="{{!calendar.hasAny}}">该月暂无出勤记录</view>
   </view>
+
+  <view class="foot-space"></view>
 </view>
 
 <import src="../../templates/day-sheet.wxml" />

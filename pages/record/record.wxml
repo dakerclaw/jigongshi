@@ -140,8 +140,6 @@
       </view>
     </view>
   </view>
-
-  <view class="about-link" bindtap="onOpenAbout">关于 · 数据管理 · 隐私</view>
   <view class="foot-space"></view>
 </view>
 

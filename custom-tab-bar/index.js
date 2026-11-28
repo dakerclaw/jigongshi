@@ -19,10 +19,10 @@ const LIST = [
     iconActive: '/assets/tab-month-active.png',
   },
   {
-    path: '/pages/history/history',
-    text: '历史查询',
-    icon: '/assets/tab-history.png',
-    iconActive: '/assets/tab-history-active.png',
+    path: '/pages/about/about',
+    text: '关于',
+    icon: '/assets/tab-about.png',
+    iconActive: '/assets/tab-about-active.png',
   },
 ];
 
