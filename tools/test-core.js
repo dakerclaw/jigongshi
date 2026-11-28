@@ -75,7 +75,7 @@ const shiftUtil = require(path.join(ROOT, 'utils/shift.js'));
 const stats = require(path.join(ROOT, 'utils/stats.js'));
 
 const app = {
-  globalData: { version: '1.1.41', shiftType: '12h', shift: '白班' },
+  globalData: { version: '1.1.42', shiftType: '12h', shift: '白班' },
   saveDefaultShift(type, shift) {
     this.globalData.shiftType = type;
     this.globalData.shift = shift;
@@ -770,13 +770,10 @@ test('月度页：复制当月出勤生成制表符文本', () => {
   assert(clipboard.indexOf('2026-10-03\t夜班\t8小时\t8\t1.00') >= 0, '应包含 10-03 明细');
   assert(clipboard.indexOf('合计\t2天') >= 0, '应包含合计行');
   assert(clipboard.indexOf('逐日相加') >= 0, '应包含口径说明');
-  // 复制成功后只弹两行轻提示，自动消失，不出现需要点「知道了」的弹窗
+  // 复制成功后只弹两行自绘提示（可精确控制换行），自动消失，不出现确认弹窗
   assert.strictEqual(modals.length, 0, '不应弹出需要确认的对话框');
-  assert(toasts.length >= 1, '复制成功后应有提示');
-  const tip = toasts[toasts.length - 1];
-  assert.strictEqual(tip.split('\n').length, 2, '提示应为两行');
-  assert.strictEqual(tip.split('\n')[0], '已复制当月出勤', '第一行应为「已复制当月出勤」');
-  assert.strictEqual(tip.split('\n')[1], '可直接粘贴使用', '第二行应为「可直接粘贴使用」');
+  assert.strictEqual(page.data.toastLines.visible, true, '应显示两行提示');
+  assert.deepStrictEqual(page.data.toastLines.lines, ['已复制当月出勤', '可直接粘贴使用'], '提示应为指定的两行');
 
   // 空月份：提示且不写剪贴板
   clipboard = '';
@@ -882,7 +879,7 @@ test('关于页：导出、清空、版本号', () => {
   const page = makePage('pages/about/about.js');
   page.onLoad();
   page.onShow();
-  assert.strictEqual(page.data.version, '1.1.41');
+  assert.strictEqual(page.data.version, '1.1.42');
   assert.strictEqual(page.data.storageLabel, '正式版');
   assert.strictEqual(page.data.recordCount, 1);
 

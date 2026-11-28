@@ -8,7 +8,29 @@
 /**
  * 通用 UI 提示封装
  * 替代原 TDesign 的 t-toast / t-dialog（已彻底移除依赖）
+ *
+ * 注意：wx.showToast 的 title 会按容器宽度自动折行，\n 不生效，
+ * 需要精确控制换行位置时用 toastLines（自绘提示，样式见 pages/month/month.wxss）。
  */
+
+/* ---------------- 自绘两行提示（可精确控制换行） ---------------- */
+
+let toastLinesTimer = null;
+
+/** 显示多行提示：按数组逐行显示，到时间自动隐藏（不受页面销毁影响，到点即隐藏） */
+function toastLines(target, lines, duration) {
+  if (!target || typeof target.setData !== 'function') return;
+  if (toastLinesTimer) {
+    clearTimeout(toastLinesTimer);
+    toastLinesTimer = null;
+  }
+  target.setData({ 'toastLines.lines': lines || [], 'toastLines.visible': true });
+  const ms = Number(duration) > 0 ? Number(duration) : 2000;
+  toastLinesTimer = setTimeout(() => {
+    toastLinesTimer = null;
+    target.setData({ 'toastLines.visible': false });
+  }, ms);
+}
 
 function toast(message) {
   wx.showToast({ title: message, icon: 'none', duration: 2000 });
@@ -46,4 +68,4 @@ function haptic() {
   }
 }
 
-module.exports = { toast, confirmDialog, setTabBarHidden, haptic };
+module.exports = { toast, toastLines, confirmDialog, setTabBarHidden, haptic };

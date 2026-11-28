@@ -11,7 +11,7 @@ const shiftUtil = require('../../utils/shift.js');
 const stats = require('../../utils/stats.js');
 const lunar = require('../../utils/lunar.js');
 const daySheet = require('../../utils/day-sheet.js');
-const { toast, setTabBarHidden } = require('../../utils/ui.js');
+const { toast, toastLines, setTabBarHidden } = require('../../utils/ui.js');
 
 const pageConfig = {
   data: {
@@ -34,6 +34,9 @@ const pageConfig = {
       weeks: [], // 每周 7 格；每日 { day, date, lunar, theme, fillPct, inMonth, isFuture }
     },
     legend: [], // 图例：[{name, theme}]
+
+    // 复制成功的两行提示（自绘，精确控制换行位置）
+    toastLines: { visible: false, lines: [] },
 
     // 当天出勤详情 / 编辑 / 补记弹层（与记工时页共用 utils/day-sheet.js）
     ...daySheet.defaultData(),
@@ -145,11 +148,11 @@ const pageConfig = {
       lines.push('（打卡出勤超出班制上限的，已按上限计入计酬小时：12 小时班制上限 12 小时，8 小时班制上限 8 小时）');
     }
 
-    // 复制成功：弹两行文字，约 2 秒后自动消失（没有按钮，不需要操作）
+    // 复制成功：自绘两行提示（系统 toast 会按宽度自动折行，换行位置不可控）
     wx.setClipboardData({
       data: lines.join('\n'),
       success: () => {
-        toast('已复制当月出勤\n可直接粘贴使用');
+        toastLines(this, ['已复制当月出勤', '可直接粘贴使用'], 2000);
       },
       fail: () => toast('复制失败，请重试'),
     });

@@ -81,6 +81,13 @@
   <view class="foot-space"></view>
 </view>
 
+<!-- ========== 复制成功的两行提示（自绘，可精确控制换行） ========== -->
+<view class="toast-lines" wx:if="{{toastLines.visible}}">
+  <block wx:for="{{toastLines.lines}}" wx:key="index">
+    <view class="toast-lines__line">{{item}}</view>
+  </block>
+</view>
+
 <!-- ========== 当天明细 / 编辑 / 补记弹层 ========== -->
 <view class="mask" wx:if="{{daySheet.visible}}" bindtap="closeDaySheet"></view>
 <view class="sheet sheet--tall {{daySheet.visible ? 'sheet--show' : ''}}">
