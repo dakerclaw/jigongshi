@@ -35,7 +35,7 @@
         <view class="privacy-item">· 不收集姓名、手机号、位置、通讯录等个人信息。</view>
         <view class="privacy-item">· 不接入广告、统计或第三方 SDK，不发起网络请求。</view>
         <view class="privacy-item">· 导出/导入由你主动触发，数据通过微信剪贴板在本机流转。</view>
-        <view class="privacy-item">· 删除小程序或清理微信存储会删除本机数据，请先导出备份。</view>
+        <view class="privacy-item privacy-item--warn">· 删除小程序或清理微信存储会删除本机数据，请先导出备份。</view>
       </view>
     </view>
 

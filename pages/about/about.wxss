@@ -131,6 +131,11 @@
   color: #4e5969;
   margin: 6rpx 0;
 }
+/* 重要提醒：删除小程序 / 清理存储会丢数据，标红突出 */
+.privacy-item--warn {
+  color: #c62828;
+  font-weight: 700;
+}
 
 /* 折叠标题：隐私 / 数据管理 */
 .fold-head {
