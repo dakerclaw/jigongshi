@@ -7,13 +7,13 @@
 
 const store = require('../../utils/store.js');
 const time = require('../../utils/time.js');
-const { toast, setClipboardSilently, confirmDialog } = require('../../utils/ui.js');
+const { toast, toastLines, setClipboardSilently, confirmDialog } = require('../../utils/ui.js');
 
 const app = getApp();
 
 Page({
   data: {
-    version: '1.1.43',
+    version: '1.1.44',
     storageLabel: '正式版',
     recordCount: 0,
     monthCount: 0,
@@ -23,12 +23,15 @@ Page({
     // 隐私 / 数据管理 折叠状态（默认收起，点击标题展开）
     privacyOpen: false,
     dataOpen: false,
+
+    // 导出成功的两行提示（自绘，精确控制换行位置）
+    toastLines: { visible: false, lines: [] },
   },
 
   onLoad() {
     const storageEnv = store.getStorageEnv();
     this.setData({
-      version: app.globalData.version || '1.1.43',
+      version: app.globalData.version || '1.1.44',
       storageLabel: storageEnv.label,
     });
   },
@@ -74,8 +77,8 @@ Page({
     // 两空格缩进，保证复制到备忘录/编辑器后仍然易读
     setClipboardSilently(JSON.stringify(data, null, 2) + '\n', {
       success: () => {
-        // 压掉微信自带的「内容已复制」，只给本应用的操作说明
-        wx.showToast({ title: '备份 JSON 已复制，请粘贴保存', icon: 'none', duration: 2600 });
+        // 压掉微信自带的「内容已复制」，只给本应用的两行提示（逗号处换行）
+        toastLines(this, ['备份 JSON 已复制，', '请粘贴保存'], 2200);
       },
       fail: () => toast('复制失败，请重试'),
     });

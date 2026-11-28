@@ -80,7 +80,7 @@ const shiftUtil = require(path.join(ROOT, 'utils/shift.js'));
 const stats = require(path.join(ROOT, 'utils/stats.js'));
 
 const app = {
-  globalData: { version: '1.1.43', shiftType: '12h', shift: '白班' },
+  globalData: { version: '1.1.44', shiftType: '12h', shift: '白班' },
   saveDefaultShift(type, shift) {
     this.globalData.shiftType = type;
     this.globalData.shift = shift;
@@ -886,17 +886,26 @@ test('关于页：导出、清空、版本号', () => {
   const page = makePage('pages/about/about.js');
   page.onLoad();
   page.onShow();
-  assert.strictEqual(page.data.version, '1.1.43');
+  assert.strictEqual(page.data.version, '1.1.44');
   assert.strictEqual(page.data.storageLabel, '正式版');
   assert.strictEqual(page.data.recordCount, 1);
 
   clipboard = '';
+  clipboardHides = 0;
   page.onExport();
   const backup = JSON.parse(clipboard);
   assert.strictEqual(backup.app, 'jigongshi');
   assert.strictEqual(backup.records.length, 1);
   assert(clipboard.indexOf('\n  "app"') >= 0);
   assert(clipboard.split('\n').length > 5);
+  // 导出后只弹两行自绘提示，且压掉微信自带的「内容已复制」
+  assert.strictEqual(clipboardHides, 1, '应压掉微信自带的复制提示');
+  assert.strictEqual(page.data.toastLines.visible, true, '应显示两行提示');
+  assert.deepStrictEqual(
+    page.data.toastLines.lines,
+    ['备份 JSON 已复制，', '请粘贴保存'],
+    '导出提示应为逗号处断开的四字两行',
+  );
 
   modals.length = 0;
   page.onClearRecords();

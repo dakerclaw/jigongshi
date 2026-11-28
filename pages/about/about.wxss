@@ -173,3 +173,23 @@
   font-size: 26rpx;
   color: #667085;
 }
+
+/* 复制成功的两行提示：居中黑底，逐行显示且不自动折行 */
+.toast-lines {
+  position: fixed;
+  left: 50%;
+  top: 45%;
+  transform: translate(-50%, -50%);
+  z-index: 1200;
+  max-width: 70%;
+  padding: 24rpx 36rpx;
+  border-radius: 16rpx;
+  background: rgba(0, 0, 0, 0.78);
+  text-align: center;
+}
+.toast-lines__line {
+  font-size: 32rpx;
+  line-height: 1.6;
+  color: #fff;
+  white-space: nowrap;
+}

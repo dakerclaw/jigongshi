@@ -87,3 +87,10 @@
     <view class="about-foot">感谢使用 · 数据留在你自己的手机里</view>
   </scroll-view>
 </view>
+
+<!-- ========== 复制成功的两行提示（自绘，可精确控制换行） ========== -->
+<view class="toast-lines" wx:if="{{toastLines.visible}}">
+  <block wx:for="{{toastLines.lines}}" wx:key="index">
+    <view class="toast-lines__line">{{item}}</view>
+  </block>
+</view>
