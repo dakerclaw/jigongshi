@@ -25,9 +25,8 @@
   min-height: 0;
 }
 
-/* 顶部介绍（固定不滚动） */
+/* 顶部介绍（随内容一起滚动） */
 .about-hero {
-  flex: 0 0 auto;
   text-align: center;
   padding: 24rpx 32rpx 20rpx;
 }

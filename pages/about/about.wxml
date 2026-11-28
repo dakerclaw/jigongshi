@@ -5,16 +5,16 @@
   详见项目根目录 LICENSE 文件。
   ------------------------------------------------------------------ -->
 
-<!-- 内容区固定在 tabBar 上方：整页不滚动，只有中间的卡片区可上下滚动 -->
+<!-- 内容区固定在 tabBar 上方：整页不滚动，只有卡片区可上下滚动 -->
 <view class="about-page">
-  <!-- 顶部：图标与版本 -->
-  <view class="card about-hero">
-    <view class="about-hero__icon">⏱️</view>
-    <view class="about-hero__name">出勤轻松记</view>
-    <view class="about-hero__ver">版本 {{version}} · {{storageLabel}} · 纯本地运行</view>
-  </view>
-
   <scroll-view scroll-y class="about-scroll">
+    <!-- 顶部：图标与版本（随内容一起滚动） -->
+    <view class="card about-hero">
+      <view class="about-hero__icon">⏱️</view>
+      <view class="about-hero__name">出勤轻松记</view>
+      <view class="about-hero__ver">版本 {{version}} · {{storageLabel}} · 纯本地运行</view>
+    </view>
+
     <!-- 关于 -->
     <view class="card">
       <view class="section-title">关于</view>
