@@ -14,6 +14,7 @@ function toast(message) {
   wx.showToast({ title: message, icon: 'none', duration: 2000 });
 }
 
+
 function confirmDialog({ title, content, confirmText, cancelText, showCancel, onConfirm }) {
   wx.showModal({
     title: title,

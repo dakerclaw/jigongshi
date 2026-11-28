@@ -11,7 +11,7 @@ const shiftUtil = require('../../utils/shift.js');
 const stats = require('../../utils/stats.js');
 const lunar = require('../../utils/lunar.js');
 const daySheet = require('../../utils/day-sheet.js');
-const { toast, confirmDialog, setTabBarHidden } = require('../../utils/ui.js');
+const { toast, setTabBarHidden } = require('../../utils/ui.js');
 
 const pageConfig = {
   data: {
@@ -145,16 +145,11 @@ const pageConfig = {
       lines.push('（打卡出勤超出班制上限的，已按上限计入计酬小时：12 小时班制上限 12 小时，8 小时班制上限 8 小时）');
     }
 
-    // 复制成功用弹窗（toast 只支持单行，这里需要两行显示）
+    // 复制成功：弹两行文字，约 2 秒后自动消失（没有按钮，不需要操作）
     wx.setClipboardData({
       data: lines.join('\n'),
       success: () => {
-        confirmDialog({
-          title: '已复制',
-          content: '已复制当月出勤\n可直接粘贴使用',
-          showCancel: false,
-          confirmText: '知道了',
-        });
+        toast('已复制当月出勤\n可直接粘贴使用');
       },
       fail: () => toast('复制失败，请重试'),
     });
