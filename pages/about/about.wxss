@@ -7,7 +7,8 @@
 
 .page {
   min-height: 100vh;
-  padding: 16rpx 0 calc(48rpx + env(safe-area-inset-bottom));
+  /* 底部留出 150rpx 自定义 tabBar 高度 + 48rpx 间距，避免最后一行被导航遮挡 */
+  padding: 16rpx 0 calc(198rpx + env(safe-area-inset-bottom));
 }
 
 /* 顶部介绍 */
