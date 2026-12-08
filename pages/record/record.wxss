@@ -161,6 +161,12 @@
   background: #e7f0ff;
 }
 
+/* 今日记录为空：只要一行文字，压缩上下留白 */
+.empty--today {
+  padding: 20rpx var(--pad-block);
+  line-height: 1.5;
+}
+
 .rec-item {
   display: flex;
   align-items: stretch;

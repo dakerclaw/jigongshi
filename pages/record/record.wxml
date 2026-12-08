@@ -104,8 +104,7 @@
       <text class="undo-bar__btn" bindtap="onUndoDelete">撤销</text>
     </view>
 
-    <view wx:if="{{todayRecords.length === 0}}" class="empty">
-      <view class="empty__icon">📝</view>
+    <view wx:if="{{todayRecords.length === 0}}" class="empty empty--today">
       <view>今天还没有记录，上面先记一笔吧</view>
     </view>
 
