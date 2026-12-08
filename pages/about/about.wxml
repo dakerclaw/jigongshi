@@ -56,7 +56,6 @@
             <view class="about-stat__k">有记录月份</view>
           </view>
         </view>
-        <view class="about-last">最近记录：{{lastText}}</view>
 
         <!-- 先说明三个操作，再放按钮 -->
         <view class="data-note">

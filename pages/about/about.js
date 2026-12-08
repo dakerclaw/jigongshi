@@ -13,11 +13,10 @@ const app = getApp();
 
 Page({
   data: {
-    version: '2.0.12',
+    version: '2.0.13',
     storageLabel: '正式版',
     recordCount: 0,
     monthCount: 0,
-    lastText: '暂无记录',
 
     // 隐私 / 数据管理 折叠状态（默认收起，点击标题展开）
     privacyOpen: false,
@@ -30,7 +29,7 @@ Page({
   onLoad() {
     const storageEnv = store.getStorageEnv();
     this.setData({
-      version: app.globalData.version || '2.0.12',
+      version: app.globalData.version || '2.0.13',
       storageLabel: storageEnv.label,
     });
   },
@@ -45,16 +44,13 @@ Page({
   refresh() {
     const records = store.getRecords();
     const months = {};
-    let last = '';
     records.forEach((r) => {
       if (!r || !r.date) return;
       months[String(r.date).slice(0, 7)] = 1;
-      if (r.date > last) last = r.date;
     });
     this.setData({
       recordCount: records.length,
       monthCount: Object.keys(months).length,
-      lastText: last ? time.mdText(last) : '暂无记录',
     });
   },
 
