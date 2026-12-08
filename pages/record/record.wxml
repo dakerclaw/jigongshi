@@ -90,7 +90,7 @@
   </view>
 
   <!-- ========== 今日记录 ========== -->
-  <view class="card {{todayRecords.length === 0 ? 'card--today-empty' : ''}}">
+  <view class="card {{todayRecords.length === 0 && !undoRecord ? 'card--today-empty' : ''}}">
     <view class="list-head">
       <view class="section-title list-head__title">今日记录</view>
       <view class="list-head__sum">
