@@ -60,10 +60,6 @@
           <text class="pending-row__k">已经上班</text>
           <text class="pending-row__v num pending-row__v--hl">{{pendingElapsed}}</text>
         </view>
-        <view class="pending-row">
-          <text class="pending-row__k">班　　次</text>
-          <text class="pending-row__v">{{pending.shift || '未标注班次'}}（{{pendingShiftTypeLabel}}）</text>
-        </view>
       </view>
       <view class="pending-alert" wx:if="{{pendingAlert}}">
         自动下班未成功，请检查存储空间或手动下班

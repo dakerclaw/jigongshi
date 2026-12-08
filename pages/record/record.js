@@ -34,7 +34,6 @@ Page({
     pending: null,
     pendingElapsed: '0分钟',
     pendingAlert: false,
-    pendingShiftTypeLabel: '',
 
     // 按工时记录
     hourOptions: shiftUtil.HOUR_OPTIONS,
@@ -198,7 +197,6 @@ Page({
         pending: null,
         pendingElapsed: '0分钟',
         pendingAlert: false,
-        pendingShiftTypeLabel: '',
       });
       this.refreshToday();
       return true;
@@ -238,7 +236,6 @@ Page({
       pending: null,
       pendingElapsed: '0分钟',
       pendingAlert: false,
-      pendingShiftTypeLabel: '',
     });
     return true;
   },
@@ -332,7 +329,6 @@ Page({
     const p = store.getPending();
     this.setData({
       pending: p,
-      pendingShiftTypeLabel: p ? shiftUtil.labelOf(p.shiftType || this.data.shiftType) || '未知班制' : '',
     });
     this.updateClock();
   },
@@ -358,7 +354,6 @@ Page({
       pending: p,
       pendingElapsed: '0分钟',
       pendingAlert: false,
-      pendingShiftTypeLabel: shiftUtil.labelOf(this.data.shiftType),
     });
   },
 
@@ -373,7 +368,7 @@ Page({
           return;
         }
         this.autoFailedTs = null;
-        this.setData({ pending: null, pendingElapsed: '0分钟', pendingAlert: false, pendingShiftTypeLabel: '' });
+        this.setData({ pending: null, pendingElapsed: '0分钟', pendingAlert: false });
       },
     });
   },
@@ -396,7 +391,6 @@ Page({
         pending: null,
         pendingElapsed: '0分钟',
         pendingAlert: false,
-        pendingShiftTypeLabel: '',
       });
       this.refreshToday();
       return;
@@ -472,7 +466,6 @@ Page({
         pending: null,
         pendingElapsed: '0分钟',
         pendingAlert: false,
-        pendingShiftTypeLabel: '',
       });
     }
 
