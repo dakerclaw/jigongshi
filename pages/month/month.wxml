@@ -114,10 +114,6 @@
           </view>
         </view>
       </view>
-      <view class="day-sum">
-        当天合计 <text class="num">{{daySheet.totalHours}}</text> 小时
-        （≈ <text class="num">{{daySheet.totalUnits}}</text> 工时）
-      </view>
     </block>
     <view wx:if="{{!daySheet.records.length}}" class="empty empty--in-sheet">
       <view class="empty__icon">📭</view>

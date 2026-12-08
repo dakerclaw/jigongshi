@@ -10,7 +10,7 @@ const shiftUtil = require('./utils/shift.js');
 
 App({
   globalData: {
-    version: '2.0.13',
+    version: '2.0.14',
     // 默认班制：'12h' | '8h'
     shiftType: shiftUtil.DEFAULT_TYPE,
     // 默认班次：白班 / 中班 / 夜班
