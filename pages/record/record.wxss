@@ -161,12 +161,6 @@
   background: #e7f0ff;
 }
 
-/* 今日记录为空：只要一行文字，压缩上下留白 */
-.empty--today {
-  padding: 20rpx var(--pad-block);
-  line-height: 1.5;
-}
-
 .rec-item {
   display: flex;
   align-items: stretch;
@@ -174,6 +168,12 @@
   border-bottom: 2rpx solid #f0f2f5;
 }
 .rec-item:last-child {
+  border-bottom: none;
+}
+
+/* 空状态占位：撑出与一条真实记录相同的高度，但完全不显示 */
+.rec-item--ghost {
+  visibility: hidden;
   border-bottom: none;
 }
 

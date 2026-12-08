@@ -104,8 +104,20 @@
       <text class="undo-bar__btn" bindtap="onUndoDelete">撤销</text>
     </view>
 
-    <view wx:if="{{todayRecords.length === 0}}" class="empty empty--today">
-      <view>今天还没有记录，上面先记一笔吧</view>
+    <!-- 空状态：只显示表头，用一条不可见的占位记录撑出与「有 1 条记录」相同的高度 -->
+    <view class="rec-item rec-item--ghost" wx:if="{{todayRecords.length === 0}}" aria-hidden="true">
+      <view class="rec-item__col rec-item__col--shift">
+        <view class="badge badge--day">白班</view>
+        <view class="rec-item__type">按时长</view>
+        <view class="rec-item__time">00:00 - 00:00</view>
+      </view>
+      <view class="rec-item__col rec-item__col--hours">
+        <view class="rec-item__hours"><text class="num">0</text><text class="rec-item__h">小时</text></view>
+        <view class="rec-item__units">0.00 工时</view>
+      </view>
+      <view class="rec-item__col rec-item__col--del">
+        <view class="rec-item__del">删除</view>
+      </view>
     </view>
 
     <view
