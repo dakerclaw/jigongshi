@@ -110,14 +110,12 @@
 
 /* ---------------- 今日记录 ---------------- */
 
-/* 空状态：与顶部「班制」卡片等高（内容 76rpx + 上下内边距 24rpx = 124rpx），内容垂直居中 */
+/* 空状态：与顶部「班制」卡片等高（内容 76rpx + 上下内边距 24rpx = 124rpx），标题行垂直居中 */
 .card--today-empty {
   min-height: 124rpx;
-  display: flex;
-  align-items: center;
 }
 .card--today-empty .list-head {
-  width: 100%;
+  min-height: 76rpx;
 }
 
 .list-head {
