@@ -8,7 +8,7 @@
 const store = require('../../utils/store.js');
 const time = require('../../utils/time.js');
 const shiftUtil = require('../../utils/shift.js');
-const { toast, confirmDialog, setTabBarHidden, haptic } = require('../../utils/ui.js');
+const { toast, confirmDialog, setTabBarHidden } = require('../../utils/ui.js');
 
 const app = getApp();
 const UNDO_MS = 8000;
@@ -366,7 +366,6 @@ Page({
       toast('上班打卡保存失败，请检查微信存储空间');
       return;
     }
-    haptic();
     this.autoFailedTs = null;
     this.setData({
       pending: p,
@@ -488,7 +487,6 @@ Page({
     }
 
     const cleared = store.clearPending();
-    haptic();
     if (cleared) {
       this.setData({
         pending: null,
