@@ -172,6 +172,11 @@
   color: #667085;
 }
 
+/* 底部留白：滚到底时最后一张卡片与 tabBar 之间保留间隙 */
+.about-end {
+  height: 24rpx;
+}
+
 /* 复制成功的两行提示：居中黑底，逐行显示且不自动折行 */
 .toast-lines {
   position: fixed;

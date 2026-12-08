@@ -83,6 +83,9 @@
         <view class="big-btn about-btn about-btn--danger" bindtap="onClearRecords">清空全部工时记录</view>
       </view>
     </view>
+
+    <!-- 底部留白：滚到底时最后一张卡片与 tabBar 之间保留间隙 -->
+    <view class="about-end"></view>
   </scroll-view>
 </view>
 
