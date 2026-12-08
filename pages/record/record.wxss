@@ -19,6 +19,12 @@
   margin-left: 16rpx;
 }
 
+/* 打卡按钮：高度与顶部「班制」卡片一致（内容 76rpx + 上下内边距 24rpx = 124rpx） */
+.clock-btn {
+  height: 124rpx;
+  line-height: 124rpx;
+}
+
 /* ---------------- 模式切换 ---------------- */
 .mode-tabs {
   display: flex;
