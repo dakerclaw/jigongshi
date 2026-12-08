@@ -172,13 +172,6 @@
   color: #667085;
 }
 
-.about-foot {
-  padding: 24rpx 32rpx 4rpx;
-  text-align: center;
-  font-size: 26rpx;
-  color: #667085;
-}
-
 /* 复制成功的两行提示：居中黑底，逐行显示且不自动折行 */
 .toast-lines {
   position: fixed;

@@ -83,8 +83,6 @@
         <view class="big-btn about-btn about-btn--danger" bindtap="onClearRecords">清空全部工时记录</view>
       </view>
     </view>
-
-    <view class="about-foot">感谢使用 · 数据留在你自己的手机里</view>
   </scroll-view>
 </view>
 
