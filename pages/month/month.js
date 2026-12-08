@@ -11,7 +11,7 @@ const shiftUtil = require('../../utils/shift.js');
 const stats = require('../../utils/stats.js');
 const lunar = require('../../utils/lunar.js');
 const daySheet = require('../../utils/day-sheet.js');
-const { toast, toastLines, setClipboardSilently, setTabBarHidden } = require('../../utils/ui.js');
+const { toastLines, setClipboardSilently, setTabBarHidden } = require('../../utils/ui.js');
 
 const pageConfig = {
   data: {
@@ -123,7 +123,6 @@ const pageConfig = {
 
   onCopyMonth() {
     if (!this.data.rows.length) {
-      toast('该月份还没有记录');
       return;
     }
     const lines = [];
@@ -153,7 +152,7 @@ const pageConfig = {
       success: () => {
         toastLines(this, ['已复制当月出勤', '可直接粘贴使用'], 2000);
       },
-      fail: () => toast('复制失败，请重试'),
+      fail: () => {},
     });
   },
 
@@ -247,7 +246,6 @@ const pageConfig = {
 
   onNextMonth() {
     if (!this.data.canNext) {
-      toast('已经是当前月份');
       return;
     }
     this.load(this.shiftMonth(this.data.ym, 1));
@@ -257,7 +255,6 @@ const pageConfig = {
     const ym = String(e.detail.value || '');
     if (!ym) return;
     if (ym > time.currentYm()) {
-      toast('不能查看未来月份');
       return;
     }
     this.load(ym);

@@ -8,7 +8,7 @@
 const store = require('../../utils/store.js');
 const time = require('../../utils/time.js');
 const shiftUtil = require('../../utils/shift.js');
-const { toast, confirmDialog, setTabBarHidden } = require('../../utils/ui.js');
+const { confirmDialog, setTabBarHidden } = require('../../utils/ui.js');
 
 const app = getApp();
 const UNDO_MS = 8000;
@@ -201,7 +201,6 @@ Page({
         pendingShiftTypeLabel: '',
       });
       this.refreshToday();
-      toast('已自动下班，按 ' + cap + ' 小时记录');
       return true;
     }
 
@@ -226,7 +225,6 @@ Page({
 
     if (!store.addRecord(rec)) {
       this.markAutoFailed(startTs);
-      toast('自动下班记录失败，请检查微信存储空间');
       return true;
     }
 
@@ -234,7 +232,6 @@ Page({
     this.refreshToday();
     if (!cleared) {
       this.markAutoFailed(startTs);
-      toast('已自动记录，但打卡状态清理失败，请勿重复下班');
       return true;
     }
     this.setData({
@@ -243,7 +240,6 @@ Page({
       pendingAlert: false,
       pendingShiftTypeLabel: '',
     });
-    toast('已自动下班，按 ' + cap + ' 小时记录');
     return true;
   },
 
@@ -294,7 +290,6 @@ Page({
 
   onSheetMask() {
     if (this.data.isFirstSet) {
-      toast('请先选择班制和班次');
       return;
     }
     this.closeShiftPicker();
@@ -317,18 +312,12 @@ Page({
   onConfirmShift() {
     const { pickerType, pickerShift } = this.data;
     if (!shiftUtil.isValidShift(pickerType, pickerShift)) {
-      toast('班制与班次不匹配，请重新选择');
       return;
     }
-    const saved = app.saveDefaultShift(pickerType, pickerShift);
+    app.saveDefaultShift(pickerType, pickerShift);
     this.applyShift(pickerType, pickerShift);
     this.setData({ showShiftPicker: false, isFirstSet: false });
     setTabBarHidden(this, false);
-    toast(
-      saved
-        ? '已设为默认：' + shiftUtil.labelOf(pickerType) + ' · ' + pickerShift
-        : '已应用，但默认班制保存失败',
-    );
   },
 
   /* ---------------- 记录方式切换 ---------------- */
@@ -350,7 +339,6 @@ Page({
 
   onClockIn() {
     if (store.getPending()) {
-      toast('已经上班打卡，请先下班打卡');
       this.refreshPending();
       return;
     }
@@ -363,7 +351,6 @@ Page({
       shift: this.data.shift,
     };
     if (!store.setPending(p)) {
-      toast('上班打卡保存失败，请检查微信存储空间');
       return;
     }
     this.autoFailedTs = null;
@@ -373,7 +360,6 @@ Page({
       pendingAlert: false,
       pendingShiftTypeLabel: shiftUtil.labelOf(this.data.shiftType),
     });
-    toast('已记下上班时间 ' + n.hm);
   },
 
   onCancelClock() {
@@ -384,12 +370,10 @@ Page({
       cancelText: '再想想',
       onConfirm: () => {
         if (!store.clearPending()) {
-          toast('取消失败，请检查微信存储空间');
           return;
         }
         this.autoFailedTs = null;
         this.setData({ pending: null, pendingElapsed: '0分钟', pendingAlert: false, pendingShiftTypeLabel: '' });
-        toast('已取消本次上班打卡');
       },
     });
   },
@@ -397,7 +381,6 @@ Page({
   onClockOut() {
     const p = store.getPending();
     if (!p) {
-      toast('还没有上班打卡');
       return;
     }
 
@@ -407,7 +390,6 @@ Page({
       .find((r) => r && Number(r.startTs) === Number(p.startTs));
     if (autoRecord) {
       if (!store.clearPending()) {
-        toast('打卡状态清理失败，请检查微信存储空间');
         return;
       }
       this.setData({
@@ -417,7 +399,6 @@ Page({
         pendingShiftTypeLabel: '',
       });
       this.refreshToday();
-      toast('本次上班已记录，按 ' + autoRecord.hours + ' 小时');
       return;
     }
 
@@ -481,7 +462,6 @@ Page({
 
     const saved = store.addRecord(rec);
     if (!saved) {
-      toast('保存失败：本次记录未写入，请检查微信存储空间');
       this.refreshPending();
       return;
     }
@@ -494,8 +474,6 @@ Page({
         pendingAlert: false,
         pendingShiftTypeLabel: '',
       });
-    } else {
-      toast('记录已保存，但打卡状态清理失败，请勿重复下班打卡');
     }
 
     this.refreshToday(n.ymd);
@@ -551,11 +529,9 @@ Page({
       crossDay: false,
     });
     if (!saved) {
-      toast('保存失败：本次记录未写入，请检查微信存储空间');
       return;
     }
     this.refreshToday();
-    toast('已记录 ' + h + ' 小时');
   },
 
   /* ---------------- 今日记录 ---------------- */
@@ -611,13 +587,11 @@ Page({
       onConfirm: () => {
         const rec = store.getRecordById(id);
         if (!store.removeRecord(id)) {
-          toast('删除失败，请检查微信存储空间');
           return;
         }
         this.setData({ undoRecord: rec });
         this.startUndoTimer();
         this.refreshToday();
-        toast('已删除');
       },
     });
   },
@@ -641,13 +615,11 @@ Page({
     const rec = this.data.undoRecord;
     if (!rec) return;
     if (!store.restoreRecord(rec)) {
-      toast('撤销失败，请检查存储空间');
       return;
     }
     this.clearUndoTimer();
     this.setData({ undoRecord: null });
     this.refreshToday();
-    toast('已撤销删除');
   },
 
   /* ---------------- 结果弹层 ---------------- */

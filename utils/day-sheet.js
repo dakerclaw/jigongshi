@@ -15,7 +15,7 @@
 const store = require('./store.js');
 const time = require('./time.js');
 const shiftUtil = require('./shift.js');
-const { toast, confirmDialog, haptic } = require('./ui.js');
+const { confirmDialog, haptic } = require('./ui.js');
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -152,12 +152,10 @@ const methods = {
       crossDay: false,
     });
     if (!saved) {
-      toast('补记失败，请检查微信存储空间');
       return;
     }
     this.load(this.data.ym);
     this.openDaySheet(date);
-    toast('已补记 ' + time.mdText(date) + ' ' + addShift + ' ' + h + ' 小时');
   },
 
   /* ---------------- 编辑单条记录 ---------------- */
@@ -167,7 +165,6 @@ const methods = {
     const id = e.currentTarget.dataset.id;
     const r = store.getRecordById(id);
     if (!r) {
-      toast('记录不存在，可能已被删除');
       return;
     }
     const shiftType = shiftUtil.isValidType(r.shiftType) ? r.shiftType : app.globalData.shiftType;
@@ -272,7 +269,6 @@ const methods = {
     const e = this.data.recordEdit;
     if (!e || !e.visible) return;
     if (!e.canSave) {
-      toast('请先选择有效的班次与时间/小时数');
       return;
     }
 
@@ -305,7 +301,6 @@ const methods = {
     const startTs = time.tsOf(e.date, e.startTime);
     let endTs = time.tsOf(e.date, e.endTime);
     if (endTs === startTs) {
-      toast('结束时间不能与开始时间相同');
       return;
     }
     const cross = endTs < startTs;
@@ -361,14 +356,12 @@ const methods = {
 
   commitRecordEdit(patch, date) {
     if (!store.updateRecord(this.data.recordEdit.id, patch)) {
-      toast('保存失败，请检查微信存储空间');
       return;
     }
     haptic();
     this.setData({ 'recordEdit.visible': false });
     this.load(this.data.ym);
     this.openDaySheet(date);
-    toast('已保存修改');
   },
 
   /* ---------------- 删除单条 ---------------- */
@@ -383,7 +376,6 @@ const methods = {
       cancelText: '再想想',
       onConfirm: () => {
         if (!store.removeRecord(id)) {
-          toast('删除失败，请检查微信存储空间');
           return;
         }
         if (this.data.recordEdit.id === id) {
@@ -391,7 +383,6 @@ const methods = {
         }
         this.load(this.data.ym);
         if (date) this.openDaySheet(date);
-        toast('已删除');
       },
     });
   },

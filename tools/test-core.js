@@ -80,7 +80,7 @@ const shiftUtil = require(path.join(ROOT, 'utils/shift.js'));
 const stats = require(path.join(ROOT, 'utils/stats.js'));
 
 const app = {
-  globalData: { version: '2.0.7', shiftType: '12h', shift: '白班' },
+  globalData: { version: '2.0.8', shiftType: '12h', shift: '白班' },
   saveDefaultShift(type, shift) {
     this.globalData.shiftType = type;
     this.globalData.shift = shift;
@@ -782,12 +782,13 @@ test('月度页：复制当月出勤生成制表符文本', () => {
   assert.deepStrictEqual(page.data.toastLines.lines, ['已复制当月出勤', '可直接粘贴使用'], '提示应为指定的两行');
   assert.strictEqual(clipboardHides, 1, '应主动压掉微信自带的「内容已复制」提示');
 
-  // 空月份：提示且不写剪贴板
+  // 空月份：不写剪贴板，也不弹任何提示
   clipboard = '';
+  toasts.length = 0;
   page.load('2026-09');
   page.onCopyMonth();
   assert.strictEqual(clipboard, '');
-  assert(toasts[toasts.length - 1].indexOf('还没有记录') >= 0);
+  assert.strictEqual(toasts.length, 0, '空月份不应弹提示');
   page.onHide();
 });
 
@@ -886,7 +887,7 @@ test('关于页：导出、清空、版本号', () => {
   const page = makePage('pages/about/about.js');
   page.onLoad();
   page.onShow();
-  assert.strictEqual(page.data.version, '2.0.7');
+  assert.strictEqual(page.data.version, '2.0.8');
   assert.strictEqual(page.data.storageLabel, '正式版');
   assert.strictEqual(page.data.recordCount, 1);
 
