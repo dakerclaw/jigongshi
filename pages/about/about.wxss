@@ -62,11 +62,6 @@
   font-weight: 700;
   color: #0052d9;
 }
-.about-stat__v--text {
-  font-size: 28rpx;
-  line-height: 1.4;
-  color: #4e5969;
-}
 .about-stat__k {
   margin-top: 4rpx;
   font-size: 26rpx;

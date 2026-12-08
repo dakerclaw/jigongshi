@@ -55,10 +55,6 @@
             <view class="about-stat__v num">{{monthCount}}</view>
             <view class="about-stat__k">有记录月份</view>
           </view>
-          <view class="about-stat">
-            <view class="about-stat__v about-stat__v--text">{{pendingText}}</view>
-            <view class="about-stat__k">未完成打卡</view>
-          </view>
         </view>
         <view class="about-last">最近记录：{{lastText}}</view>
 
