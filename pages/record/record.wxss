@@ -171,12 +171,6 @@
   border-bottom: none;
 }
 
-/* 空状态占位：撑出与一条真实记录相同的高度，但完全不显示 */
-.rec-item--ghost {
-  visibility: hidden;
-  border-bottom: none;
-}
-
 /* 三列等结构，每列内容水平 + 垂直居中 */
 .rec-item__col {
   display: flex;
