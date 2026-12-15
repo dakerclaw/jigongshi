@@ -64,7 +64,6 @@ const methods = {
     const records = recs.map((r) => {
       const hours = Number(r.hours) || 0;
       const isCross = !!r.crossDay || (r.endDate && r.endDate !== r.date);
-      const isAuto = !!r.autoClockOut;
       totalHours += hours;
       return {
         id: r.id,
@@ -75,8 +74,7 @@ const methods = {
             ? (r.startTime || '--:--') +
               ' - ' +
               (r.endTime || '--:--') +
-              (isCross ? '（跨天）' : '') +
-              (isAuto ? '（自动）' : '')
+              (isCross ? '（跨天）' : '')
             : '直接记录 ' + hours + ' 小时',
         hours: hours,
         capped: !!r.capped,

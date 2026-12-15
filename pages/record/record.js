@@ -553,8 +553,7 @@ Page({
             ? (r.startTime || '--:--') +
               ' - ' +
               (r.endTime || '--:--') +
-              (isCross ? '（跨天）' : '') +
-              (isAuto ? '（自动）' : '')
+              (isCross ? '（跨天）' : '')
             : '',
         dateLabel: r.date !== day ? time.mdText(r.date) : '',
         hours: hours,
