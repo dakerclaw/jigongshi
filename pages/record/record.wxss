@@ -142,17 +142,6 @@
   margin: 0 6rpx;
 }
 
-.list-head__cross {
-  display: inline-block;
-  margin-right: 10rpx;
-  padding: 0 10rpx;
-  border-radius: 8rpx;
-  font-size: 24rpx;
-  color: #5b4bd6;
-  background: #efedfd;
-  vertical-align: middle;
-}
-
 /* 删除撤销条 */
 .undo-bar {
   display: flex;
@@ -211,11 +200,6 @@
   font-size: 32rpx;
   font-weight: 600;
   color: #4e5969;
-}
-.rec-item__date {
-  margin-top: 2rpx;
-  font-size: 26rpx;
-  color: #667085;
 }
 .rec-item__time {
   margin-top: 2rpx;

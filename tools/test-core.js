@@ -80,7 +80,7 @@ const shiftUtil = require(path.join(ROOT, 'utils/shift.js'));
 const stats = require(path.join(ROOT, 'utils/stats.js'));
 
 const app = {
-  globalData: { version: '2.0.16', shiftType: '12h', shift: '白班' },
+  globalData: { version: '2.0.17', shiftType: '12h', shift: '白班' },
   saveDefaultShift(type, shift) {
     this.globalData.shiftType = type;
     this.globalData.shift = shift;
@@ -412,8 +412,8 @@ test('跨天记录在次日仍显示在今日记录', () => {
   page.onLoad();
   page.onShow();
   assert.strictEqual(page.data.todayRecords.length, 1);
-  assert.strictEqual(page.data.todayRecords[0].dateLabel, '10月19日');
-  assert.strictEqual(page.data.todayHasCross, true);
+  assert.strictEqual(page.data.todayRecords[0].timeText, '23:00 - 08:00', '只显示时间，不带跨天字样');
+  assert.strictEqual(page.data.todayRecords[0].dateLabel, undefined, '不再显示记录日期');
   page.onHide();
 });
 
@@ -435,8 +435,7 @@ test('旧跨天记录（endDate 跨天但 crossDay=false）仍显示在今日', 
   page.onLoad();
   page.onShow();
   assert.strictEqual(page.data.todayRecords.length, 1);
-  assert(page.data.todayRecords[0].timeText.indexOf('跨天') >= 0);
-  assert.strictEqual(page.data.todayHasCross, true);
+  assert.strictEqual(page.data.todayRecords[0].timeText, '23:00 - 08:00', '跨天记录同样只显示时间');
   page.onHide();
 });
 
@@ -887,7 +886,7 @@ test('关于页：导出、清空、版本号', () => {
   const page = makePage('pages/about/about.js');
   page.onLoad();
   page.onShow();
-  assert.strictEqual(page.data.version, '2.0.16');
+  assert.strictEqual(page.data.version, '2.0.17');
   assert.strictEqual(page.data.storageLabel, '正式版');
   assert.strictEqual(page.data.recordCount, 1);
 

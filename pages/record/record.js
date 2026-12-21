@@ -41,7 +41,6 @@ Page({
     // 今日记录
     todayRecords: [],
     todayHours: 0,
-    todayHasCross: false,
     undoRecord: null,
 
     // 班制选择弹层
@@ -540,7 +539,6 @@ Page({
     let sum = 0;
     const mapped = list.map((r) => {
       const hours = Number(r.hours) || 0;
-      const isCross = !!r.crossDay || (r.endDate && r.endDate !== r.date);
       const isAuto = !!r.autoClockOut;
       sum += hours;
       return {
@@ -550,12 +548,8 @@ Page({
         typeLabel: isAuto ? '自动下班' : r.mode === 'hours' ? '工时记录' : '打卡记录',
         timeText:
           r.mode === 'time'
-            ? (r.startTime || '--:--') +
-              ' - ' +
-              (r.endTime || '--:--') +
-              (isCross ? '（跨天）' : '')
+            ? (r.startTime || '--:--') + ' - ' + (r.endTime || '--:--')
             : '',
-        dateLabel: r.date !== day ? time.mdText(r.date) : '',
         hours: hours,
         capped: !!r.capped,
         units: time.hoursToUnits(hours).toFixed(2),
@@ -565,7 +559,6 @@ Page({
     this.setData({
       todayRecords: mapped,
       todayHours: sum,
-      todayHasCross: list.some((r) => r.date !== day),
     });
   },
 

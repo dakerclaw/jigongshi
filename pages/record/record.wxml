@@ -90,7 +90,6 @@
     <view class="list-head">
       <view class="section-title list-head__title">今日记录</view>
       <view class="list-head__sum">
-        <text class="list-head__cross" wx:if="{{todayHasCross}}">含跨天</text>
         共 <text class="num list-head__num">{{todayHours}}</text> 小时
       </view>
     </view>
@@ -109,7 +108,6 @@
       <view class="rec-item__col rec-item__col--shift">
         <view class="badge badge--{{item.theme}}">{{item.shift}}</view>
         <view class="rec-item__type">{{item.typeLabel}}</view>
-        <view class="rec-item__date" wx:if="{{item.dateLabel}}">{{item.dateLabel}}</view>
         <view class="rec-item__time" wx:if="{{item.timeText}}">{{item.timeText}}</view>
       </view>
 
