@@ -517,7 +517,7 @@ Page({
         id: r.id,
         shift: r.shift || '未标注班次',
         theme: shiftUtil.themeOf(r.shift),
-        typeLabel: isAuto ? '自动下班' : r.mode === 'hours' ? '工时记录' : '打卡记录',
+        typeLabel: isAuto ? '自动下班' : r.mode === 'hours' ? '直接记录' : '打卡记录',
         timeText:
           r.mode === 'time'
             ? (r.startTime || '--:--') + ' - ' + (r.endTime || '--:--')

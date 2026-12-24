@@ -22,14 +22,14 @@
       data-mode="time"
       bindtap="onModeChange"
     >
-      按时间记录
+      打卡记录
     </view>
     <view
       class="mode-tabs__item {{mode === 'hours' ? 'is-active' : ''}}"
       data-mode="hours"
       bindtap="onModeChange"
     >
-      按工时记录
+      直接记录
     </view>
   </view>
 
