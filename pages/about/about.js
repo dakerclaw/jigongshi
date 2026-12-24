@@ -13,7 +13,7 @@ const app = getApp();
 
 Page({
   data: {
-    version: '2.0.18',
+    version: '2.0.19',
     storageLabel: '正式版',
     recordCount: 0,
     monthCount: 0,
@@ -29,7 +29,7 @@ Page({
   onLoad() {
     const storageEnv = store.getStorageEnv();
     this.setData({
-      version: app.globalData.version || '2.0.18',
+      version: app.globalData.version || '2.0.19',
       storageLabel: storageEnv.label,
     });
   },

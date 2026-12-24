@@ -80,7 +80,7 @@ const shiftUtil = require(path.join(ROOT, 'utils/shift.js'));
 const stats = require(path.join(ROOT, 'utils/stats.js'));
 
 const app = {
-  globalData: { version: '2.0.18', shiftType: '12h', shift: '白班' },
+  globalData: { version: '2.0.19', shiftType: '12h', shift: '白班' },
   saveDefaultShift(type, shift) {
     this.globalData.shiftType = type;
     this.globalData.shift = shift;
@@ -522,40 +522,36 @@ test('12 小时班制超过 14 小时自动下班，下班记 14 小时、计酬
   page.onHide();
 });
 
-test('首页按工时点击小时弹出记录提醒，确认后保存', () => {
+test('首页按工时点击小时直接保存，不弹确认', () => {
   resetStorage();
   seedConfig();
   setNow('2026-10-20T09:00:00');
   const page = makePage('pages/record/record.js');
   page.onLoad();
   modals.length = 0;
-  page.onSelectHour({ currentTarget: { dataset: { hour: 8 } } });
-  assert.strictEqual(store.getRecords().length, 0);
-  assert.strictEqual(modals.length, 1);
-  assert.strictEqual(modals[0].title, '记录提醒');
-  assert(modals[0].content.indexOf('8 小时') >= 0);
-  assert.strictEqual(modals[0].content.indexOf('折合'), -1);
   vibrations = 0;
-  modals[0].success({ confirm: true });
+  page.onSelectHour({ currentTarget: { dataset: { hour: 8 } } });
+  assert.strictEqual(modals.length, 0, '不再弹记录提醒对话框');
   assert.strictEqual(store.getRecords().length, 1);
   assert.strictEqual(store.getRecords()[0].hours, 8);
   assert.strictEqual(vibrations, 0);
   page.onHide();
 });
 
-test('首页按工时保存失败时不提示成功', () => {
+test('首页按工时保存失败时不增加记录、不弹提示', () => {
   resetStorage();
   seedConfig();
   setNow('2026-10-20T09:00:00');
   const page = makePage('pages/record/record.js');
   page.onLoad();
   modals.length = 0;
-  page.onSelectHour({ currentTarget: { dataset: { hour: 8 } } });
-  assert.strictEqual(modals.length, 1);
+  toasts.length = 0;
   failSet = true;
-  modals[0].success({ confirm: true });
+  page.onSelectHour({ currentTarget: { dataset: { hour: 8 } } });
   assert.strictEqual(store.getRecords().length, 0);
   assert.strictEqual(page.data.result.visible, false);
+  assert.strictEqual(modals.length, 0);
+  assert.strictEqual(toasts.length, 0);
   failSet = false;
   page.onHide();
 });
@@ -701,7 +697,7 @@ test('首次设置时 tabBar 保持隐藏，完成后恢复', () => {
   page.onHide();
 });
 
-test('首页删除后 8 秒内可撤销', () => {
+test('首页删除不弹确认，删除后 8 秒内可撤销', () => {
   resetStorage();
   seedConfig();
   setNow('2026-10-20T12:00:00');
@@ -711,8 +707,7 @@ test('首页删除后 8 秒内可撤销', () => {
   page.onShow();
   modals.length = 0;
   page.onDeleteRecord({ currentTarget: { dataset: { id: rec.id } } });
-  assert.strictEqual(modals.length, 1);
-  modals[0].success({ confirm: true });
+  assert.strictEqual(modals.length, 0, '不再弹删除确认对话框');
   assert.strictEqual(store.getRecords().length, 0);
   assert(page.data.undoRecord);
   page.onUndoDelete();
@@ -886,7 +881,7 @@ test('关于页：导出、清空、版本号', () => {
   const page = makePage('pages/about/about.js');
   page.onLoad();
   page.onShow();
-  assert.strictEqual(page.data.version, '2.0.18');
+  assert.strictEqual(page.data.version, '2.0.19');
   assert.strictEqual(page.data.storageLabel, '正式版');
   assert.strictEqual(page.data.recordCount, 1);
 

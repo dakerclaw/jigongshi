@@ -357,19 +357,11 @@ Page({
   },
 
   onCancelClock() {
-    confirmDialog({
-      title: '取消本次上班打卡？',
-      content: '取消后不会生成今天的工时记录。',
-      confirmText: '取消打卡',
-      cancelText: '再想想',
-      onConfirm: () => {
-        if (!store.clearPending()) {
-          return;
-        }
-        this.autoFailedTs = null;
-        this.setData({ pending: null, pendingElapsed: '0分钟', pendingAlert: false });
-      },
-    });
+    if (!store.clearPending()) {
+      return;
+    }
+    this.autoFailedTs = null;
+    this.setData({ pending: null, pendingElapsed: '0分钟', pendingAlert: false });
   },
 
   onClockOut() {
@@ -493,13 +485,7 @@ Page({
     const h = Number(e.currentTarget.dataset.hour);
     if (!h) return;
     const n = time.now();
-    confirmDialog({
-      title: '记录提醒',
-      content: time.mdText(n.ymd) + ' · ' + this.data.shift + '\n' + h + ' 小时',
-      confirmText: '确认记录',
-      cancelText: '取消',
-      onConfirm: () => this.saveHours(h, n),
-    });
+    this.saveHours(h, n);
   },
 
   saveHours(h, n) {
@@ -564,21 +550,13 @@ Page({
 
   onDeleteRecord(e) {
     const id = e.currentTarget.dataset.id;
-    confirmDialog({
-      title: '删除这条记录？',
-      content: '删除后 8 秒内可点「撤销」恢复；超过时间将无法恢复。',
-      confirmText: '删除',
-      cancelText: '再想想',
-      onConfirm: () => {
-        const rec = store.getRecordById(id);
-        if (!store.removeRecord(id)) {
-          return;
-        }
-        this.setData({ undoRecord: rec });
-        this.startUndoTimer();
-        this.refreshToday();
-      },
-    });
+    const rec = store.getRecordById(id);
+    if (!store.removeRecord(id)) {
+      return;
+    }
+    this.setData({ undoRecord: rec });
+    this.startUndoTimer();
+    this.refreshToday();
   },
 
   startUndoTimer() {
