@@ -343,16 +343,17 @@ picker {
   min-width: 0;
   padding-right: 16rpx;
 }
+.day-rec__type {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #4e5969;
+  margin-top: 6rpx;
+}
 .day-rec__time {
   display: block;
   font-size: 30rpx;
   color: #667085;
-  margin-top: 2rpx;
-}
-.day-rec__cap {
-  display: block;
-  font-size: 26rpx;
-  color: #b25e09;
   margin-top: 2rpx;
 }
 .day-rec__r {

@@ -99,8 +99,8 @@
       <view class="day-rec" wx:for="{{daySheet.records}}" wx:key="id">
         <view class="day-rec__l">
           <text class="badge badge--sm badge--{{item.theme}}">{{item.shift}}</text>
+          <text class="day-rec__type">{{item.typeLabel}}</text>
           <text class="day-rec__time">{{item.timeText}}</text>
-          <text class="day-rec__cap" wx:if="{{item.capped}}">{{item.cappedText}}</text>
         </view>
         <view class="day-rec__r">
           <view>

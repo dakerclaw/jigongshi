@@ -63,18 +63,19 @@ const methods = {
     let totalHours = 0;
     const records = recs.map((r) => {
       const hours = Number(r.hours) || 0;
+      const isAuto = !!r.autoClockOut;
+      const isTime = r.mode === 'time';
       totalHours += hours;
       return {
         id: r.id,
         shift: r.shift || '未标注班次',
         theme: shiftUtil.themeOf(r.shift),
-        timeText:
-          r.mode === 'time'
-            ? (r.startTime || '--:--') + ' - ' + (r.endTime || '--:--')
-            : '直接记录 ' + hours + ' 小时',
+        typeLabel: isAuto ? '自动下班' : isTime ? '打卡记录' : '直接记录',
+        timeText: isTime
+          ? (r.startTime || '--:--') + ' - ' + (r.endTime || '--:--')
+          : hours + ' 小时',
         hours: hours,
         capped: !!r.capped,
-        cappedText: r.capped ? '出勤 ' + time.durationText(r.minutes) + '，已按上限计入' : '',
         units: time.hoursToUnits(hours).toFixed(2),
       };
     });
