@@ -409,20 +409,6 @@ Page({
       return;
     }
 
-    if (r.tooLong) {
-      confirmDialog({
-        title: '是否忘记打卡？',
-        content:
-          '本次时长 ' +
-          time.durationText(r.minutes) +
-          '，已超过 16 小时。若忘记打下班卡，建议先取消本次上班。',
-        confirmText: '按此保存',
-        cancelText: '返回',
-        onConfirm: save,
-      });
-      return;
-    }
-
     save();
   },
 
